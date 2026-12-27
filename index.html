@@ -1063,12 +1063,12 @@ function flash(p,k){const cs=BD.children,c='f-'+k;p.forEach(i=>{const e=cs[i];e.
 /* The secret: one swipe through every tile on the board. */
 function croak(at,syl,vol){if(S.mute||!ac||ac.state==='closed')return;const sr=ac.sampleRate,D=syl[syl.length-1][1]+.03,N=sr*D|0,b=ac.createBuffer(1,N,sr),d=b.getChannelData(0);let ph=0,y=0;
   for(const[a,z,f0,f1]of syl)for(let i=a*sr|0;i<z*sr&&i<N;i++){const q=i/sr,o=(q-a)/(z-a);ph+=(f0+(f1-f0)*o)/sr;const saw=2*(ph%1)-1,pulse=.25+.75*Math.max(0,Math.sin(2*Math.PI*38*(q-a)))**.6;y+=.3*(saw+(R()*2-1)*.35-y);d[i]=y*pulse*Math.sin(Math.PI*Math.min(1,Math.max(0,o)))**.4}
-  const n=ac.createBufferSource(),p=ac.createBiquadFilter(),h=ac.createBiquadFilter(),g=ac.createGain(),w=ac.createWaveShaper();n.buffer=b;p.type='peaking';p.frequency.value=820;p.Q.value=1.2;p.gain.value=12;h.type='peaking';h.frequency.value=2100;h.Q.value=1.5;h.gain.value=7;g.gain.value=vol/4;w.curve=Float32Array.from({length:513},(_,i)=>.8*Math.tanh((i/256-1)*4));n.connect(p).connect(h).connect(g).connect(w).connect(ac.destination);n.start(ac.currentTime+at)}
-const ribbit=at=>croak(at,[[0,.19,120,150],[.25,.52,150,205]],.5);
+  const n=ac.createBufferSource(),p=ac.createBiquadFilter(),h=ac.createBiquadFilter(),g=ac.createGain(),w=ac.createWaveShaper();n.buffer=b;p.type='peaking';p.frequency.value=820;p.Q.value=1.2;p.gain.value=12;h.type='peaking';h.frequency.value=2100;h.Q.value=1.5;h.gain.value=7;g.gain.value=vol/4;w.curve=Float32Array.from({length:513},(_,i)=>Math.max(-.98,Math.min(.98,(i/256-1)*4)));n.connect(p).connect(h).connect(g).connect(w).connect(ac.destination);n.start(ac.currentTime+at)}
+const ribbit=at=>croak(at,[[0,.19,120,150],[.25,.52,150,205]],1.5);
 function frogReady(){for(const i of $('frog')?.querySelectorAll('img')||[])i.decode?.().catch(()=>{})}
 function frog(){const g=G,F=$('frog'),v=F.firstElementChild,[shut,puff,open]=v.children;g.on=false;drag=false;clearInterval(tick);clear();cur('');
   const face=e=>{shut.classList.toggle('v',e!==open);puff.classList.toggle('v',e===puff);open.classList.toggle('v',e===open)},T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
-  face(open);F.hidden=false;thump(.45,1);croak(.02,[[0,.75,175,95]],.75);hap([90,40,160,60,220]);
+  face(open);F.hidden=false;thump(.45,1);croak(.02,[[0,.75,175,95]],2.6);hap([90,40,160,60,220]);
   for(const t of[1000,1750]){ribbit(t/1000);for(const[o,z]of[[0,190],[250,520]]){at(t+o,()=>{face(puff);hap(20);if(!calm)v.animate([{transform:'none'},{transform:'scale(1.018,.988) translateY(.6%)'},{transform:'none'}],{duration:z-o})});at(t+z,()=>face(shut))}}
   at(800,()=>face(shut));
   if(calm)F.animate([{opacity:0},{opacity:1}],{duration:400});else{
@@ -1224,7 +1224,7 @@ self.__t={frog,core,pack,unpack,absorb,makeInf,leftIn,teach,LESSON,EV:()=>[...AL
 /* Phones hold on to old copies of home-screen pages. On opening or returning to the game,
    compare this build with the one on the server and load the newer one, but never mid-round. */
 {
-  const mine = '324ae6ad7b';
+  const mine = 'fa53d79d7e';
   let busy = false, last = 0;
   const idle = () => ['home', 'intro', 'levels', 'past', 'done'].some(id => !document.getElementById(id).hidden) && document.activeElement?.tagName !== 'INPUT';
   const check = async () => {
