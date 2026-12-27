@@ -108,6 +108,7 @@ button:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
 #cth{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:3px 20px;scrollbar-width:none}#cth button{background:none;box-shadow:none;color:var(--txt);padding:0;width:70px;flex:none;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:600}#cth .pv{width:56px;height:56px;padding:8px;border-radius:13px;box-shadow:0 0 0 1px var(--line)}#cth [aria-pressed=true] .pv{box-shadow:0 0 0 3px var(--hot)}#cth :disabled{color:var(--dim)}#cth :disabled .pv{opacity:.4}
 .sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.sws button,.any{min-height:46px;border-radius:10px;padding:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt) 26%,transparent)}.sws [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--txt)}
 .any{position:relative;overflow:hidden;background:conic-gradient(#e5484d,#e8bd2e,#4aa870,#18b5b5,#2f8fe0,#9a5cf0,#e0489b,#e5484d);cursor:pointer}.any input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#bkt{color:var(--dim);font-size:15px;margin-bottom:12px}#bkc{width:100%}.bkr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}.bkr .nm{min-height:48px;font-size:16px}
 #ced,#cvb{grid-template-columns:repeat(2,minmax(0,1fr))}#ced::before,#cvb::before{width:calc((100% - 12px)/2)}
 </style>
 <main class="scr" id="custom" hidden>
@@ -121,6 +122,7 @@ button:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
   <div><h3>Highlight and buttons</h3><div class="sws" id="chl"></div></div>
   <div><h3>Key sound</h3><div class="seg" id="csw" role="group" aria-label="Key sound"></div></div>
   <div><h3>Vibration</h3><div class="seg" id="cvb" role="group" aria-label="Vibration"></div></div>
+  <div><h3>Backup</h3><p id="bkt">Copy this code to move your level, scores and streak to another phone or browser.</p><button id="bkc">Copy my code</button><div class="bkr"><input class="nm" id="bki" placeholder="Paste a code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="bkg">Restore</button></div></div>
   <div><h3>Tile style</h3><div class="seg" id="ced" role="group" aria-label="Tile style"></div></div>
  </div>
 </main>
@@ -213,11 +215,23 @@ const mmss=t=>{t=Math.max(0,Math.ceil(t));return (t/60|0)+':'+String(t%60).padSt
 
 /* ---------- saved progress: this browser, plus the player's private row when signed in ---------- */
 const KEY='wordmunch1';
-let S={xp:0,best:{},size:4,time:120,mute:false,rounds:0,long:'',daily:null,streak:0,last:0,theme:'slate',mine:{},edge:0,sw:0,vib:1,log:[],name:'',tut:0,inf:{},cleared:0};
+let S={xp:0,best:{},size:4,time:120,mute:false,rounds:0,long:'',daily:null,streak:0,last:0,theme:'slate',mine:{},edge:0,sw:0,vib:1,log:[],name:'',tut:0,inf:{},cleared:0,cur:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const core=()=>({xp:S.xp,best:S.best,rounds:S.rounds,long:S.long,daily:S.daily,streak:S.streak,last:S.last,theme:S.theme,mine:S.mine||{},edge:S.edge,sw:S.sw,vib:S.vib,cleared:S.cleared,tut:S.tut});
+/* Merge a saved copy in. Only ever raises progress, and takes nothing it does not recognise. */
+function absorb(d){if(!d||typeof d!=='object')return false;const num=v=>Number.isFinite(+v)&&+v>0?Math.floor(+v):0,fresh=!S.xp&&!S.rounds,ahead=num(d.xp)>S.xp;
+  S.xp=Math.max(S.xp,num(d.xp));S.rounds=Math.max(S.rounds,num(d.rounds));S.cleared=Math.max(S.cleared,num(d.cleared));if(typeof d.long==='string'&&/^[a-z]{0,20}$/.test(d.long)&&d.long.length>S.long.length)S.long=d.long;
+  for(const k in d.best||{})if(/^(daily|[456]x\d{2,3})$/.test(k))S.best[k]=Math.max(S.best[k]||0,num(d.best[k]));
+  if(num(d.last)>S.last){S.last=num(d.last);S.streak=num(d.streak);S.daily=d.daily?{d:num(d.daily.d),score:num(d.daily.score),words:num(d.daily.words)}:null}
+  if(fresh){const hex=v=>/^#[0-9a-f]{6}$/i.test(v);if(/^[a-z]{3,8}$/.test(d.theme))S.theme=d.theme;S.mine={};for(const k of['bg','tile','hl'])if(hex(d.mine?.[k]))S.mine[k]=d.mine[k];S.edge=d.edge===1?1:0;S.sw=[0,1,2].includes(d.sw)?d.sw:0;S.vib=d.vib===0?0:1}
+  if(d.tut)S.tut=1;return ahead}
+const CK='quozle=',pack=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unpack=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
+function cookie(){if(self.claude)return;try{const v=pack(core());if(v.length<3500)document.cookie=CK+v+';max-age=31536000;path='+location.pathname.replace(/[^/]*$/,'')+';SameSite=Lax'}catch(e){}}
+if(!self.claude)try{const c=document.cookie.split('; ').find(x=>x.startsWith(CK));if(c)absorb(unpack(c.slice(CK.length)))}catch(e){}
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 let row=null;
 const tidy=n=>typeof n==='string'?n.replace(/\s+/g,' ').trim().slice(0,14):'';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(row)row.set({xp:S.xp,best:S.best,rounds:S.rounds,long:S.long,daily:S.daily,streak:S.streak,last:S.last,look:{theme:S.theme,mine:S.mine||{},edge:S.edge},log:S.log,name:S.name,tut:S.tut,inf:S.inf,cleared:S.cleared}).catch(()=>{})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cookie();if(row)row.set({xp:S.xp,best:S.best,rounds:S.rounds,long:S.long,daily:S.daily,streak:S.streak,last:S.last,look:{theme:S.theme,mine:S.mine||{},edge:S.edge},log:S.log,name:S.name,tut:S.tut,inf:S.inf,cleared:S.cleared}).catch(()=>{})}
 (async()=>{try{
   if(!self.claude?.use)return;
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
@@ -311,7 +325,7 @@ function roll(n){const N=n*n,cnt={},b=[],vow=Math.round(N*(.36+rnd()*.06));let r
   for(let i=N-1;i;i--){const j=rnd()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b}
 function makeInf(n){const[a,z]={4:[18,30],5:[32,48],6:[50,75]}[n],mid=(a+z)/2;let best,bs;for(let i=0;i<300;i++){const b=roll(n),s=solve(b,n);if(!bs||Math.abs(s.size-mid)<Math.abs(bs.size-mid)){best=b;bs=s}if(bs.size>=a&&bs.size<=z)break}return[best,bs]}
 const leftIn=g=>{const f=new Set(g.found.map(x=>x.w));let n=0;for(const w of g.sol)if(!f.has(w))n++;return n};
-function keep(){S.inf={...S.inf,[G.n]:{b:G.b,found:G.found,score:G.score,banked:G.banked,left:leftIn(G)}};save0()}
+function keep(){bank(G);S.inf={...S.inf,[G.n]:{b:G.b,found:G.found,score:G.score,banked:G.banked,left:leftIn(G)}};save0()}
 function bank(g){S.xp+=g.score-g.banked;g.banked=g.score}
 function make(n){const want={4:55,5:130,6:220}[n];let best,bs;for(let i=0;i<24;i++){const b=roll(n),s=solve(b,n);if(!best||s.size>bs.size){best=b;bs=s}if(bs.size>=want&&[...bs].some(w=>w.length>5))break}return[best,bs]}
 
@@ -340,8 +354,8 @@ function hint(){if(!G?.on||!(G.hints||G.inf)||drag)return;const got=new Set(G.fo
 function rotate(){if(!G?.on||drag||turn)return;const n=G.n,o=G.b;clear();cur('');G.b=o.map((_,i)=>o[(n-1-i%n)*n+(i/n|0)]);BD.innerHTML=cells(G.b);G.b.slice(0,G.n).forEach((_,i)=>key({up:true,at:i*.03}));hap();typed='';
   if(calm)return;turn=true;const t={duration:240,easing:'cubic-bezier(.3,.8,.4,1)'};BD.querySelectorAll('.c').forEach(e=>e.animate([{transform:'rotate(90deg)'},{transform:'none'}],t));BD.animate([{transform:'rotate(-90deg)'},{transform:'none'}],t);setTimeout(()=>turn=false,250)}
 function resume(){if(!G)return;$('pz').hidden=true;G.on=true;let t=performance.now(),sec=Math.ceil(G.left);clearInterval(tick);
-  tick=setInterval(()=>{const n=performance.now();if(G.inf){G.el+=(n-t)/1000;t=n;return}G.left-=(n-t)/1000;G.el+=(n-t)/1000;t=n;const s=Math.ceil(G.left);if(s!==sec){sec=s;$('clk').textContent=mmss(s);$('game').classList.toggle('low',s<=10);if(s<=10&&s>0)sfx.tick()}bar();if(G.left<=0)finish()},100)}
-function pause(){if(!G||G.tut!==undefined||$('game').hidden)return;clearInterval(tick);G.on=false;clear();drag=false;$('pz').hidden=false;if(G.inf){const f=new Set(G.found.map(x=>x.w)),c={};for(const w of G.sol)if(!f.has(w))c[w.length]=(c[w.length]||0)+1;$('pzl').textContent='Still to find: '+Object.keys(c).map(l=>`${c[l]} with ${l} letters`).join(', ')}}
+  tick=setInterval(()=>{const n=performance.now();if(G.inf){G.el+=(n-t)/1000;t=n;return}G.left-=(n-t)/1000;G.el+=(n-t)/1000;t=n;const s=Math.ceil(G.left);if(s!==sec){sec=s;$('clk').textContent=mmss(s);if(s%3===0)stash();$('game').classList.toggle('low',s<=10);if(s<=10&&s>0)sfx.tick()}bar();if(G.left<=0)finish()},100)}
+function pause(){if(!G||G.tut!==undefined||$('game').hidden)return;clearInterval(tick);G.on=false;clear();drag=false;stash();$('pz').hidden=false;$('pzl').hidden=!G.inf;if(G.inf){const f=new Set(G.found.map(x=>x.w)),c={};for(const w of G.sol)if(!f.has(w))c[w.length]=(c[w.length]||0)+1;$('pzl').textContent='Still to find: '+Object.keys(c).map(l=>`${c[l]} with ${l} letters`).join(', ')}}
 function bar(){const v=G.inf?1-leftIn(G)/(G.sol.size||1):G.left/G.total;$('tb').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,v))})`}
 function cur(t,c=''){const s=$('cur').firstElementChild;s.innerHTML='';s.textContent=t;s.className='';void s.offsetWidth;s.className=c;$('cur').className=t.length>10?'lg':''}
 function spell(grew){const w=path.map(i=>G.b[i].toUpperCase()),s=$('cur').firstElementChild;s.className='';s.innerHTML=w.map((c,i)=>`<u${grew&&i===w.length-1?' class="nl"':''}>${c}</u>`).join('');$('cur').className=w.join('').length>10?'lg':''}
@@ -389,7 +403,7 @@ function submit(){const w=word(),st=state(w)||'no',p=path.slice();clearTimeout(c
   ct=setTimeout(()=>{if(!path.length)cur('')},st==='ok'?900:650)}
 let cbt;
 function score(w,p){G.streak=G.el-G.last<=6?G.streak+1:1;G.last=G.el;const v=pts(w.length)+Math.min(25,5*(G.streak-1));G.score+=v;G.found.push({w,v});
-  sfx.good(w.length);cur(w.toUpperCase()+' +'+v+(G.inf&&!G.sol.has(w)?' bonus':''),'ok');rollTo($('sc'),G.score,calm?0:700);words();pulse(Math.min(1,w.length/8));if(G.inf){keep();if(!leftIn(G)){const g=G;G.on=false;setTimeout(()=>{if(G===g){sfx.level();pulse(1);finish()}},900)}}
+  sfx.good(w.length);cur(w.toUpperCase()+' +'+v+(G.inf&&!G.sol.has(w)?' bonus':''),'ok');rollTo($('sc'),G.score,calm?0:700);words();pulse(Math.min(1,w.length/8));stash();if(G.inf){if(!leftIn(G)){const g=G;G.on=false;setTimeout(()=>{if(G===g){sfx.level();pulse(1);finish()}},900)}}
   const c=$('cb');const say=G.streak>1?G.streak+' in a row':'';
   c.textContent=say;c.classList.toggle('s',!!say);clearTimeout(cbt);cbt=setTimeout(()=>c.classList.remove('s'),6000);
   if(calm)return;const cs=BD.children,a=cs[p[p.length-1]].getBoundingClientRect(),b=$('sc').getBoundingClientRect(),e=document.createElement('div');e.className='pt';e.textContent='+'+v;document.body.append(e);
@@ -417,8 +431,8 @@ function tally(g,then){const L=g.found.slice().sort((a,b)=>a.v-b.v||a.w.length-b
   $('tk').onclick=()=>{over=true;clearTimeout(tm);tallyRun++;then()};A.onclick=end;
   if(calm)end();else tm=setTimeout(go,350)}
 let board=null;
-function finish(){if(!G)return;if(path.length&&state(word())==='ok')submit();clearInterval(tick);$('game').classList.remove('low');const g=G;G.on=false;drag=false;clear();sfx.over();hap();
-  const was=lev(S.xp);const won=g.inf&&!leftIn(g);S.xp+=g.score-(g.banked||0);S.rounds++;if(g.inf){const o={...S.inf};delete o[g.n];S.inf=o;if(won)S.cleared++}const is=lev(S.xp),k=g.daily?'daily':g.n+'x'+g.T,rec=!g.inf&&g.score>0&&g.score>(S.best[k]||0),first=!S.best[k];if(rec)S.best[k]=g.score;
+function finish(){if(!G)return;if(path.length&&state(word())==='ok')submit();clearInterval(tick);$('game').classList.remove('low');const g=G;G.on=false;G.done=1;S.cur=null;drag=false;clear();sfx.over();hap();
+  const was=lev(S.xp-(g.banked||0));const won=g.inf&&!leftIn(g);S.xp+=g.score-(g.banked||0);S.rounds++;if(g.inf){const o={...S.inf};delete o[g.n];S.inf=o;if(won)S.cleared++}const is=lev(S.xp),k=g.daily?'daily':g.n+'x'+g.T,rec=!g.inf&&g.score>0&&g.score>(S.best[k]||0),first=!S.best[k];if(rec)S.best[k]=g.score;
   const top=g.found.map(f=>f.w).sort((a,b)=>b.length-a.length)[0]||'';if(top.length>S.long.length)S.long=top;
   if(g.daily&&S.last<g.daily){S.streak=S.last===g.daily-1?S.streak+1:1;S.last=g.daily;S.daily={d:g.daily,score:g.score,words:g.found.length}}
   if(g.found.length)S.log=[...(S.log||[]),{t:Date.now(),n:g.n,T:g.T,s:g.score,d:g.daily||0,w:g.found.map(f=>f.w)}].slice(-40);S.tut=1;save();board=g;
@@ -444,10 +458,19 @@ function home(){show('home');G=null;const v=lev(S.xp),k=S.size+'x'+S.time;ring('
   const sv=!S.time&&S.inf[S.size];$('best').textContent=S.time?(S.best[k]?'Best score: '+S.best[k]:''):S.cleared?`Boards cleared: ${S.cleared}`:'Find every everyday word, take your time';if(ready)$('play').textContent=sv?`Continue, ${sv.left} left`:'Play'}
 for(const[id,k]of[['sz','size'],['tm','time']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[k]=+b.dataset.v;audio();save0();home();0});
 function save0(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* The round being played, kept so closing the game never loses it. */
+const snap=()=>({n:G.n,b:G.b,score:G.score,found:G.found,total:G.total,left:G.left,daily:G.daily,T:G.T,el:G.el,last:G.last,streak:G.streak,hints:G.hints,...(G.inf?{inf:1,banked:G.banked}:{})});
+function stash(){if(!G||G.tut!==undefined||$('game').hidden&&$('custom').hidden)return;if(G.inf){keep();cookie();return}if(G.left>0&&!G.done){S.cur={...snap(),at:Date.now()};save0()}}
+function restore(){const c=S.cur;if(!c)return;S.cur=null;const ok=Array.isArray(c.b)&&c.b.length===c.n*c.n&&Array.isArray(c.found)&&c.left>0;if(!ok){save0();return}
+  if(Date.now()-c.at>864e5||c.daily&&c.daily!==today()){S.xp+=Math.max(0,+c.score||0);S.rounds++;save();if(!$('home').hidden)home();return}
+  const{at,...o}=c;start(o);stash();$('pzl').hidden=false;$('pzl').textContent='Your round was saved. Carry on where you left off.'}
 $('snd').onclick=()=>{S.mute=!S.mute;save0();audio();$('snd').setAttribute('aria-pressed',!S.mute)};
 $('nf').onsubmit=e=>{e.preventDefault();S.name=tidy($('nin').value);save0();$('nin').blur();scrollTo(0,0);teach()};
 $('nsk').onclick=()=>{S.name='';save0();$('nin').blur();scrollTo(0,0);teach()};
 $('how').onclick=teach;$('tsk').onclick=$('tmn').onclick=()=>{endTut();home()};$('tgo').onclick=()=>{endTut();start()};
+$('bkc').onclick=async()=>{const t='QZ1.'+pack({...core(),name:S.name});try{await navigator.clipboard.writeText(t);$('bkt').textContent='Code copied. Paste it into Customise on your other phone or browser.'}catch(e){$('bki').value=t;$('bki').select();$('bkt').textContent='Your code is in the box below. Hold it to copy.'}};
+$('bkg').onclick=()=>{let d;try{const t=$('bki').value.replace(/\s+/g,'');if(!t.startsWith('QZ1.'))throw 0;d=unpack(t.slice(4));if(!Number.isFinite(+d.xp))throw 0}catch(e){$('bkt').textContent="That code didn't work. Copy the whole code, starting with QZ1.";sfx.bad();return}
+  const up=absorb(d);if(!S.name)S.name=tidy(d.name);if(!has(S.theme))S.theme='slate';save();$('bki').value='';custom(1);$('cnm').value=S.name;$('bkt').textContent=up?`Restored. You're level ${lev(S.xp).l}.`:"You already have more progress than that code, so your level stays the same.";sfx.level()};
 $('cnm').oninput=()=>{S.name=tidy($('cnm').value);save0()};$('cnm').onkeydown=e=>{if(e.key==='Enter')$('cnm').blur()};$('cnm').onblur=()=>{$('cnm').value=S.name;scrollTo(0,0);save()};
 const back=()=>{if(G){show('game');size()}else home()};
 $('cub').onclick=$('puc').onclick=()=>{custom();$('cs').scrollTop=0};$('cb2').onclick=back;
@@ -466,7 +489,8 @@ $('mb').onclick=()=>{const w=$('mb').dataset.w;if(!w||!board)return;const p=trac
   seeT.forEach(clearTimeout);const cs=bx.children;seeT=p.map((i,k)=>setTimeout(()=>{if(k)cs[p[k-1]].classList.remove('hd');cs[i].classList.add('on','hd',...(k?[]:['st']));sfx.tap(k)},calm?0:180+k*170))};
 $('sx').onclick=()=>{seeT.forEach(clearTimeout);$('see').hidden=true};
 $('copy').onclick=async()=>{const d=S.daily;if(!d)return;const t=`${S.name?S.name+', ':''}Quozle daily ${d.d}\n${d.score} points, ${d.words} ${d.words===1?'word':'words'}\n${S.streak} day streak`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent="Couldn't copy"}};$('res').onclick=()=>{audio();resume()};$('end').onclick=()=>{if(G){$('pz').hidden=true;finish()}};$('sve').onclick=()=>{if(!G?.inf)return;bank(G);keep();save();home()};$('pau').onclick=()=>{if(G?.on)pause()};$('rot').onclick=rotate;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G?.on)pause()}else if(!$('home').hidden)day()});
+addEventListener('pagehide',stash);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G?.on)pause();else stash()}else if(!$('home').hidden)day()});
 /* typing works too, for playing on a computer */
 let typed='';
 function trace(w,G0=G){let r=null;const go=(p,s)=>{if(r)return;if(!s){r=p;return}for(const i of p.length?G0.N[p[p.length-1]]:G0.b.keys())if(!p.includes(i)&&s.startsWith(G0.b[i]))go([...p,i],s.slice(G0.b[i].length))};go([],w);return r}
@@ -474,9 +498,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('see').hidden){$
 try{VIB.hapticDrag(BW,()=>!!S.vib&&!!G?.on)}catch(e){}
 const ro=new ResizeObserver(()=>size());ro.observe($('area'));if(!has(S.theme))S.theme='slate';look();home();
 
-const hot=self.claude?.hot;hot?.snapshot?.(()=>G&&G.left>0&&G.tut===undefined?{n:G.n,b:G.b,score:G.score,found:G.found,total:G.total,left:G.left,daily:G.daily,T:G.T,el:G.el,last:G.last,streak:G.streak,hints:G.hints,...(G.inf?{inf:1,banked:G.banked}:{})}:{});
+const hot=self.claude?.hot;hot?.snapshot?.(()=>G&&G.left>0&&G.tut===undefined?snap():{});
 if(!S.tut){$('nin').value=S.name;show('intro')}
-setTimeout(()=>{load();ready=true;day();$('play').disabled=false;if(!$('home').hidden)home();else $('play').textContent='Play';const boot=d=>{if(d?.b)start(d);};hot?.ready?hot.ready(boot):boot(hot?.data)},60);
-self.__t={makeInf,leftIn,teach,LESSON,EV:()=>[...ALL],hap,render,SWITCH,key,UN,TH,use,look,custom,dailyBoard,today,rotate,get G(){return G},make,solve,has:w=>ALL.has(w),trace,get S(){return S}};
+setTimeout(()=>{load();ready=true;day();$('play').disabled=false;if(!$('home').hidden)home();else $('play').textContent='Play';const boot=d=>{if(d?.b)start(d);else restore()};hot?.ready?hot.ready(boot):boot(hot?.data)},60);
+self.__t={core,pack,unpack,absorb,makeInf,leftIn,teach,LESSON,EV:()=>[...ALL],hap,render,SWITCH,key,UN,TH,use,look,custom,dailyBoard,today,rotate,get G(){return G},make,solve,has:w=>ALL.has(w),trace,get S(){return S}};
 }
 </script></body></html>
