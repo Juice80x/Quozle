@@ -13,7 +13,7 @@ Play: https://juice80x.github.io/Quozle/
 
 The game is one self-contained page. Edit `src/game.html`, then run `python3 build.py` to rebuild `index.html`. GitHub Pages serves the `main` branch. The build also writes `version.json`, which the game checks on opening so phones load new versions by themselves.
 
-Progress is saved in each player's own browser.
+Works upright and sideways. Progress is saved in each player's own browser, including the round in play, and can be moved with a backup code in Customise.
 
 ## Credits
 
