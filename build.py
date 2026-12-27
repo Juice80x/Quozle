@@ -9,7 +9,7 @@ page = re.sub(r'<link rel="apple-touch-icon"[^>]*><link rel="icon"[^>]*>', '<lin
 page = page.replace('</body></html>', '<style>' + face('Lexend', 'lexend.woff2', '100 900') + face('Figtree', 'figtree.woff2', '300 900') + '</style></body></html>')
 page = page.replace('<style>@font-face', '<script>\n' + (src / 'update.js').read_text() + '</script>\n<style>@font-face', 1)
 page = page.replace('@@VIB@@', (src / 'vibration.js').read_text())
-for pose in ('open', 'shut', 'puff'):
+for pose in ('open', 'shut'):
     page = page.replace(f'@@FROG-{pose.upper()}@@', b64(f'frog-{pose}.webp'))
 page = page.replace('@@DICT@@', (src / 'dict.txt').read_text())
 build = hashlib.sha256(page.encode()).hexdigest()[:10]
