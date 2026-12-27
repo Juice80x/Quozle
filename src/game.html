@@ -181,7 +181,7 @@ button:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
 
 <script type="text/plain" id="dict">@@DICT@@</script>
 <script>
-/* Vibration on Android and iPhone: github.com/ilyassesalama/vibration, MIT License, Copyright (c) 2026 Ilyasse. */
+/* Vibration on Android and iPhone: github.com/ilyassesalama/vibration, MIT License, Copyright (c) 2026 Ilyasse. Changed for Quozle so the first letter ticks too. */
 @@VIB@@
 </script>
 <script>
@@ -426,7 +426,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G?.on)p
 let typed='';
 function trace(w,G0=G){let r=null;const go=(p,s)=>{if(r)return;if(!s){r=p;return}for(const i of p.length?G0.N[p[p.length-1]]:G0.b.keys())if(!p.includes(i)&&s.startsWith(G0.b[i]))go([...p,i],s.slice(G0.b[i].length))};go([],w);return r}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('see').hidden){$('sx').click();return}if(!G?.on||e.metaKey||e.ctrlKey)return;if(e.key==='Enter'){e.preventDefault();if(path.length)submit();typed='';return}if(e.key==='Backspace')typed=typed.slice(0,-1);else if(/^[a-z]$/i.test(e.key))typed+=e.key.toLowerCase();else return;const p=trace(typed);if(p){path=p;paint()}else typed=typed.slice(0,-1)});
-try{VIB.hapticDrag(BW)}catch(e){}
+try{VIB.hapticDrag(BW,()=>!!S.vib&&!!G?.on)}catch(e){}
 const ro=new ResizeObserver(()=>size());ro.observe($('area'));if(!has(S.theme))S.theme='slate';look();home();
 
 const hot=self.claude?.hot;hot?.snapshot?.(()=>G&&G.left>0?{n:G.n,b:G.b,score:G.score,found:G.found,total:G.total,left:G.left,daily:G.daily,T:G.T,el:G.el,last:G.last,streak:G.streak,hints:G.hints}:{});

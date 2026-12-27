@@ -52,7 +52,7 @@ var VIB = (() => {
   var surfaces = /* @__PURE__ */ new WeakMap();
   var drag = null;
   var installed = false;
-  function attachDragSurface(element) {
+  function attachDragSurface(element, startTick) {
     if (!installed) install();
     const host2 = document.createElement("vibration-drag");
     host2.setAttribute("aria-hidden", "true");
@@ -63,7 +63,7 @@ var VIB = (() => {
     toggle2.tabIndex = -1;
     toggle2.style.cssText = REST;
     host2.attachShadow({ mode: "closed" }).append(toggle2);
-    const surface = { host: host2, toggle: toggle2 };
+    const surface = { host: host2, toggle: toggle2, startTick };
     surfaces.set(host2, surface);
     const staticPosition = getComputedStyle(element).position === "static";
     const position = element.style.position;
@@ -78,9 +78,13 @@ var VIB = (() => {
   }
   function requestDragTick() {
     if (!drag) return null;
-    if (performance.now() - drag.startedAt < HOLD) return false;
+    if (performance.now() - drag.startedAt < HOLD) {
+      drag.side = 1;
+      return true;
+    }
     if (globalThis.event === drag.move) {
       if (!drag.crossed) cross(drag);
+      else drag.pending = true;
     } else {
       drag.pending = true;
     }
@@ -112,9 +116,11 @@ var VIB = (() => {
       pending: false,
       move: null,
       crossed: false,
+      settled: false,
       target,
       path: pathOf(target)
     };
+    if (surface.startTick?.()) drag.side = 1;
     place(drag);
   }
   function onTouchMove(event) {
@@ -124,7 +130,12 @@ var VIB = (() => {
     drag.x = touch2.clientX;
     drag.move = event;
     drag.crossed = false;
-    if (drag.pending && performance.now() - drag.startedAt >= HOLD) {
+    const tracked = performance.now() - drag.startedAt >= HOLD;
+    if (tracked && !drag.settled) {
+      drag.settled = true;
+      drag.crossed = drag.side === 1;
+      place(drag);
+    } else if (drag.pending && tracked) {
       drag.pending = false;
       cross(drag);
     } else {
@@ -643,10 +654,10 @@ var VIB = (() => {
         return false;
     }
   }
-  function hapticDrag(element) {
+  function hapticDrag(element, startTick) {
     if (engine !== "ios-relay" && engine !== "ios-switch") return () => {
     };
-    return attachDragSurface(element);
+    return attachDragSurface(element, startTick);
   }
   function cancel() {
     switch (engine) {
