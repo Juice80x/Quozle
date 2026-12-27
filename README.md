@@ -5,6 +5,7 @@ A swipe-to-spell word game for phones. Drag across the letters to make words bef
 Play: https://juice80x.github.io/Quozle/
 
 - 4x4, 5x5 and 6x6 boards, with 1, 2 or 3 minute rounds
+- A no-timer mode that counts down the words left until the board is cleared
 - A daily board with a streak
 - Levels that unlock hints and themes, plus your own colours and key sounds
 
