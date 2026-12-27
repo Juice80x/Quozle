@@ -1,0 +1,19 @@
+# Quozle
+
+A swipe-to-spell word game for phones. Drag across the letters to make words before time runs out, then watch them stack into a tower.
+
+Play: https://juice80x.github.io/Quozle/
+
+- 4x4, 5x5 and 6x6 boards, with 1, 2 or 3 minute rounds
+- A daily board with a streak
+- Levels that unlock hints and themes, plus your own colours and key sounds
+
+## Working on it
+
+The game is one self-contained page. Edit `src/game.html`, then run `python3 build.py` to rebuild `index.html`. GitHub Pages serves the `main` branch.
+
+Progress is saved in each player's own browser.
+
+## Credits
+
+Word list built from SCOWL and filtered with wordfreq. Fonts are Lexend and Figtree (SIL Open Font License). See `licences/`.
