@@ -16,4 +16,4 @@ Progress is saved in each player's own browser.
 
 ## Credits
 
-Word list built from SCOWL and filtered with wordfreq. Fonts are Lexend and Figtree (SIL Open Font License). See `licences/`.
+Word list built from SCOWL and filtered with wordfreq. Fonts are Lexend and Figtree (SIL Open Font License). Vibration uses [vibration](https://github.com/ilyassesalama/vibration) (MIT). See `licences/`.
