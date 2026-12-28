@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8">
 <title>Quozle</title>
-<meta name="claude:search" content="Quozle, a swipe-to-spell word game for phones, in the style of Boggle or Word Hunt. Drag across a 4x4, 5x5 or 6x6 letter grid to make words before time runs out, then watch them stack into a tower. Players pick their own background, tile and highlight colours, levels unlock hints and themes, and a shared daily board keeps a streak. Slate-blue by default, a tray of lit letter tiles, clean rounded lettering. Formerly Word munch.">
+<meta name="claude:search" content="Quozle, a swipe-to-spell word game for phones, in the style of Boggle or Word Hunt. Drag across a 4x4, 5x5, 6x6 or 10x10 letter grid to make words before time runs out, then watch them stack into a tower. Players pick their own background, tile and highlight colours, levels unlock hints and themes, and a shared daily board keeps a streak. Slate-blue by default, a tray of lit letter tiles, clean rounded lettering. Formerly Word munch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Quozle"><meta name="theme-color" content="#141b25">
@@ -61,7 +61,7 @@ button:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
 #tm{grid-template-columns:repeat(4,minmax(0,1fr))}#tm::before{width:calc((100% - 20px)/4)}#tm button{font-size:15px}
 .seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);background:var(--tile);box-shadow:inset 0 0 0 2px var(--hot);border-radius:9px;transform:translateX(calc(var(--i,0)*(100% + 4px)));transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .seg button{position:relative;background:none!important;box-shadow:none!important;padding:0;min-height:44px;font-size:16px;color:var(--dim)}.seg button[aria-pressed=true]{color:var(--tink)}
-#sz button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px}
+#sz button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;font-size:15px}#sz{grid-template-columns:repeat(4,minmax(0,1fr))}#sz::before{width:calc((100% - 20px)/4)}#sz .mg{width:21px;height:21px;flex:none}#sz10 .mg{gap:.6px}#sz10 .mg i{border-radius:0}@media(max-width:374px){#sz .mg{display:none}}
 .mg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1.5px;width:25px;height:25px}.mg i{background:currentColor;border-radius:1px}
 #best{text-align:center;color:var(--dim);font-size:15px;min-height:21px;margin-bottom:-8px}
 @media(max-height:620px){#menu{gap:11px}.logo{max-width:270px;margin:0 auto 4px;font-size:24px}#home .top{min-height:40px}.card{min-height:64px;padding:6px 14px}#best{display:none}.go{min-height:54px}}
@@ -159,12 +159,12 @@ button:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
 #game::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 -46px 60px -34px rgba(229,83,77,.75);opacity:0;transition:opacity .4s}#game.low::after{animation:vg 1s infinite}@keyframes vg{0%{opacity:.8}70%,100%{opacity:.2}}
 #cur{height:44px;display:grid;place-items:center;flex:none;font:700 23px var(--df);white-space:nowrap}#cur.lg{font-size:17px}#cur span{display:flex}#cur u{text-decoration:none;white-space:pre}#cur .nl{animation:nl .2s cubic-bezier(.3,1.7,.5,1)}@keyframes nl{from{transform:translateY(9px) scale(.6);opacity:0}}
 #cur .ok{color:var(--ok);animation:lift .3s ease-out}#cur .dup{color:var(--dup)}#cur .no{color:var(--no);animation:sh .3s}@keyframes lift{40%{transform:translateY(-4px)}}
-#area{flex:1;display:grid;place-items:center}
+#area{flex:1;display:grid;place-items:center;justify-content:center}
 #bw{position:relative;isolation:isolate}button svg{pointer-events:none}
 #bd{position:relative;display:grid;touch-action:none;isolation:isolate}
 #bd::before{content:"";position:absolute;inset:-10px -9px -13px;border-radius:16px;background:color-mix(in srgb,var(--bg) 74%,#000);box-shadow:inset 0 2px 6px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.07);z-index:-1}:root.lt #bd::before{background:var(--panel);box-shadow:inset 0 2px 5px rgba(80,60,20,.22)}
 .c{--k:var(--tile);color:var(--tink);position:relative;display:grid;place-items:center;border-radius:9px;background:linear-gradient(var(--hi),var(--tile));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.12),0 5px 0 color-mix(in srgb,var(--k) 56%,#000),0 8px 6px rgba(0,0,0,.25);transform:translateY(-2px);pointer-events:none;line-height:1;transition:transform .2s cubic-bezier(.3,2.1,.5,1),box-shadow .2s cubic-bezier(.3,2.1,.5,1),background-color .15s}
-.c.qu{font-size:.76em}
+.c.qu{font-size:.76em}.xl .c{border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 color-mix(in srgb,var(--k) 56%,#000)}.xl .c.on{transform:translateY(1px)}.xl .c.hd{transform:translateY(1px) scale(1.14)}
 .c.on{--k:var(--sel);background:var(--sel);color:var(--on);transform:translateY(3px);box-shadow:inset 0 2px 3px rgba(0,0,0,.22),0 0 0 transparent,0 0 0 transparent;transition:transform .04s linear,box-shadow .04s linear}.c.st{outline:2px solid var(--txt);outline-offset:-1px}.c.hd{--k:var(--hot);background:var(--hot);transform:translateY(3px) scale(1.05);z-index:1}
 .c.f-ok{--k:#58cf80;background:#58cf80;color:#06230f}.c.f-no{--k:#d14b46;background:#d14b46;color:#fff;animation:shk .3s}.c.f-dup{--k:#d9b23a;background:#d9b23a;color:#2c2002}
 .c.hint{animation:hn .7s ease-in-out 2}@keyframes hn{50%{transform:translateY(-6px);box-shadow:0 0 0 3px var(--txt)}}
@@ -265,7 +265,7 @@ const core=()=>({xp:S.xp,best:S.best,rounds:S.rounds,long:S.long,daily:S.daily,s
 /* Merge a saved copy in. Only ever raises progress, and takes nothing it does not recognise. */
 function absorb(d){if(!d||typeof d!=='object')return false;const num=v=>Number.isFinite(+v)&&+v>0?Math.floor(+v):0,fresh=!S.xp&&!S.rounds,ahead=num(d.xp)>S.xp;
   S.xp=Math.max(S.xp,num(d.xp));S.rounds=Math.max(S.rounds,num(d.rounds));S.cleared=Math.max(S.cleared,num(d.cleared));if(typeof d.long==='string'&&/^[a-z]{0,20}$/.test(d.long)&&d.long.length>S.long.length)S.long=d.long;
-  for(const k in d.best||{})if(/^(daily|[456]x\d{2,3})$/.test(k))S.best[k]=Math.max(S.best[k]||0,num(d.best[k]));
+  for(const k in d.best||{})if(/^(daily|(?:[456]|10)x\d{2,3})$/.test(k))S.best[k]=Math.max(S.best[k]||0,num(d.best[k]));
   if(num(d.last)>S.last){S.last=num(d.last);S.streak=num(d.streak);S.daily=d.daily?{d:num(d.daily.d),score:num(d.daily.score),words:num(d.daily.words)}:null}
   if(fresh){const hex=v=>/^#[0-9a-f]{6}$/i.test(v);if(/^[a-z]{3,8}$/.test(d.theme))S.theme=d.theme;S.mine={};for(const k of['bg','tile','hl'])if(hex(d.mine?.[k]))S.mine[k]=d.mine[k];S.edge=d.edge===1?1:0;S.sw=swOk(d);S.fx=fxOk(d.fx);bufs={};S.vib=d.vib===0?0:1}
   if(d.tut)S.tut=1;return ahead}
@@ -285,7 +285,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cookie
     if((+d.last||0)>S.last){S.last=+d.last;S.streak=+d.streak||0;S.daily=d.daily?{d:+d.daily.d,score:+d.daily.score,words:+d.daily.words}:null}
     for(const k in d.best||{})S.best[k]=Math.max(S.best[k]||0,+d.best[k]||0)}
   const lg=s.exists&&s.data().log;if(Array.isArray(lg)&&(lg.at(-1)?.t||0)>(S.log.at(-1)?.t||0))S.log=lg.map(x=>({...x}));
-  const old=s.exists&&s.data();if(old){if(!S.name)S.name=tidy(old.name);S.cleared=Math.max(S.cleared,+old.cleared||0);for(const n of[4,5,6])if(!S.inf[n]&&Array.isArray(old.inf?.[n]?.b))S.inf={...S.inf,[n]:JSON.parse(JSON.stringify(old.inf[n]))};if(old.tut&&!S.tut){S.tut=1;if(!$('intro').hidden)home()}}
+  const old=s.exists&&s.data();if(old){if(!S.name)S.name=tidy(old.name);S.cleared=Math.max(S.cleared,+old.cleared||0);for(const n of[4,5,6,10])if(!S.inf[n]&&Array.isArray(old.inf?.[n]?.b))S.inf={...S.inf,[n]:JSON.parse(JSON.stringify(old.inf[n]))};if(old.tut&&!S.tut){S.tut=1;if(!$('intro').hidden)home()}}
   row=ref;const k=s.exists&&s.data().look;if(k&&S.theme==='slate'&&!S.edge&&!Object.keys(S.mine||{}).length&&TH[k.theme]&&has(k.theme)){S.theme=k.theme;S.mine={...k.mine};S.edge=k.edge===1?1:0;look()}
   if(!$('home').hidden)home();
 }catch(e){}})();
@@ -388,24 +388,26 @@ const today=()=>{const d=new Date;return Math.round((Date.UTC(d.getFullYear(),d.
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function dailyBoard(d){rnd=seeded(d*7919);const m=make(4);rnd=R;return m}
 function roll(n){const N=n*n,cnt={},b=[],vow=Math.round(N*(.36+rnd()*.06));let rare=0;
-  while(b.length<N){const l=b.length<vow?V:K,c=l[rnd()*l.length|0];if((cnt[c]||0)>=(n===4?2:n===5?4:5))continue;if('jxzqkv'.includes(c)&&(cnt[c]||++rare>n-2))continue;cnt[c]=(cnt[c]||0)+1;b.push(c==='q'?'qu':c)}
+  while(b.length<N){const l=b.length<vow?V:K,c=l[rnd()*l.length|0];if((cnt[c]||0)>=(n===4?2:n===5?4:n===6?5:13))continue;if('jxzqkv'.includes(c)&&(cnt[c]||++rare>n-2))continue;cnt[c]=(cnt[c]||0)+1;b.push(c==='q'?'qu':c)}
   for(let i=N-1;i;i--){const j=rnd()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b}
-function makeInf(n){const[a,z]={4:[18,30],5:[32,48],6:[50,75]}[n],mid=(a+z)/2;let best,bs;for(let i=0;i<300;i++){const b=roll(n),s=solve(b,n);if(!bs||Math.abs(s.size-mid)<Math.abs(bs.size-mid)){best=b;bs=s}if(bs.size>=a&&bs.size<=z)break}return[best,bs]}
+/* With no timer, a 10x10 only asks for words of 5 letters or more. The hundreds of shorter ones are bonuses. */
+const goal=(n,s)=>n<10?s:new Set([...s].filter(w=>w.length>4));
+function makeInf(n){const[a,z]={4:[18,30],5:[32,48],6:[50,75],10:[80,130]}[n],mid=(a+z)/2;let best,bs;for(let i=0;i<(n<10?300:50);i++){const b=roll(n),s=goal(n,solve(b,n));if(!bs||Math.abs(s.size-mid)<Math.abs(bs.size-mid)){best=b;bs=s}if(bs.size>=a&&bs.size<=z)break}return[best,bs]}
 const leftIn=g=>{const f=new Set(g.found.map(x=>x.w));let n=0;for(const w of g.sol)if(!f.has(w))n++;return n};
 function keep(){bank(G);S.inf={...S.inf,[G.n]:{b:G.b,found:G.found,score:G.score,banked:G.banked,ht:G.ht,left:leftIn(G)}};save0()}
 function bank(g){S.xp+=g.score-g.banked;g.banked=g.score}
-function make(n){const want={4:55,5:130,6:220}[n];let best,bs;for(let i=0;i<24;i++){const b=roll(n),s=solve(b,n);if(!best||s.size>bs.size){best=b;bs=s}if(bs.size>=want&&[...bs].some(w=>w.length>5))break}return[best,bs]}
+function make(n){const want={4:55,5:130,6:220,10:560}[n];let best,bs;for(let i=0;i<(n<10?24:12);i++){const b=roll(n),s=solve(b,n);if(!best||s.size>bs.size){best=b;bs=s}if(bs.size>=want&&[...bs].some(w=>w.length>5))break}return[best,bs]}
 
 /* ---------- round ---------- */
 let G=null,path=[],drag=false,tick;
 const BD=$('bd'),BW=$('bw'),pts=l=>[0,0,0,10,20,40,70,110][l]??160+50*(l-8),word=()=>path.map(i=>G.b[i]).join('');
 function show(id){for(const s of['intro','home','levels','custom','past','game','tally','done'])$(s).hidden=s!==id}
-function size(){if(!G||$('game').hidden)return;const a=$('area').getBoundingClientRect(),n=G.n,s=Math.floor(Math.min(a.width-10,a.height-30)),g=n===4?7:n===5?6:5,c=(s-g*(n-1))/n;G.s=s;G.c=c;G.g=g;
-  BD.style.cssText=`width:${s}px;height:${s}px;gap:${g}px;grid-template:repeat(${n},minmax(0,1fr))/repeat(${n},minmax(0,1fr));font:700 ${c*.46}px Lexend,Figtree,system-ui,sans-serif`;
+function size(){if(!G||$('game').hidden)return;const a=$('area').getBoundingClientRect(),n=G.n,s=Math.floor(Math.min(a.width+(n<10?-10:18),a.height-30)),g=n===4?7:n===5?6:n===6?5:3,c=(s-g*(n-1))/n;G.s=s;G.c=c;G.g=g;BD.classList.toggle('xl',n>6);
+  BD.style.cssText=`width:${s}px;height:${s}px;gap:${g}px;grid-template:repeat(${n},minmax(0,1fr))/repeat(${n},minmax(0,1fr));font:700 ${c*(n<10?.46:.54)}px Lexend,Figtree,system-ui,sans-serif`;
 }
 const cells=b=>{const n=Math.sqrt(b.length);return b.map((c,i)=>`<div class="c${c==='qu'?' qu':''}" style="--d:${i%n+(i/n|0)}">${c==='qu'?'Qu':c.toUpperCase()}</div>`).join('')};
 function start(old,daily){
-  audio();const n=old?old.n:daily?4:S.size,inf=old?old.inf:!daily&&!S.time,sv=!old&&inf&&S.inf[n],[b,sol]=old||sv?[(old||sv).b,solve((old||sv).b,n)]:daily?dailyBoard(daily):inf?makeInf(n):make(n),T=daily?120:S.time;
+  audio();const n=old?old.n:daily?4:S.size,inf=old?old.inf:!daily&&!S.time,sv=!old&&inf&&S.inf[n],[b,sol]=old||sv?[(old||sv).b,inf?goal(n,solve((old||sv).b,n)):solve((old||sv).b,n)]:daily?dailyBoard(daily):inf?makeInf(n):make(n),T=daily?120:S.time;
   G={n,b,sol,N:near(n),score:0,found:[],total:T,left:T,daily:daily||0,last:-99,streak:0,on:false,T,el:0,hints:daily?0:perks(lev(S.xp).l),...(inf?{inf:1,left:1,total:1,banked:0}:{}),...(sv?{found:sv.found.slice(),score:sv.score,banked:sv.banked,ht:sv.ht}:{}),...(old||{})};if(!Array.isArray(G.ht))G.ht=[];G.sol=sol;G.N=near(n);G.on=false;path=[];drag=false;
   BD.innerHTML=cells(b);hintBtn();
   $('game').classList.remove('low','tut','end');$('cb').className='';$('pz').hidden=true;$('sc').textContent=G.score;$('clk').textContent=mmss(G.left);cur('');bar();
@@ -413,7 +415,7 @@ function start(old,daily){
   if(G.inf){infHud();keep()}$('sve').hidden=$('pzl').hidden=!G.inf;$('end').textContent=G.inf?'End this board':'End round';
   show('game');size();setTimeout(frogReady,600);const me=G;
   if(old){pause();return}
-  if(!calm)[...BD.querySelectorAll('.c')].forEach((e,i)=>{const d=(i%n+(i/n|0))*45;e.animate([{transform:'translateY(-26px) rotateX(70deg) scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:460,delay:d,fill:'backwards',easing:'cubic-bezier(.2,1.35,.4,1)'});if(i<n)setTimeout(()=>sfx.clack(),d*2+240)});
+  if(!calm)[...BD.querySelectorAll('.c')].forEach((e,i)=>{const d=(i%n+(i/n|0))*(n<10?45:24);e.animate([{transform:'translateY(-26px) rotateX(70deg) scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:460,delay:d,fill:'backwards',easing:'cubic-bezier(.2,1.35,.4,1)'});if(i<n)setTimeout(()=>sfx.clack(),d*2+240)});
   setTimeout(()=>{if(G===me)resume()},calm?100:480+n*80)}
 let turn=false;
 function hintBtn(){$('hin').hidden=!G.inf&&(!perks(lev(S.xp).l)||!!G.daily);$('hin').disabled=!G.inf&&!G.hints;$('hin').querySelector('b').textContent=G.hints;$('hin').querySelector('b').hidden=!G.hints||!!G.inf}
@@ -491,7 +493,7 @@ function score(w,p){const h=G.ht.includes(w);if(!h){G.streak=G.el-G.last<=6?G.st
   if(say)c.animate([{transform:'scale(1.7) rotate(-8deg)'},{transform:'none'}],{duration:260,easing:'ease-out'});
   p.forEach((i,k)=>cs[i].animate([{transform:'translateY(3px)'},{transform:'translateY(-7px)'},{transform:'translateY(0)'},{transform:'translateY(-2px)'}],{duration:240,delay:k*20,fill:'backwards',easing:'ease-out'}));
   const x=a.left+a.width/2-18,y=a.top-8;e.animate([{transform:`translate(${x}px,${y+14}px) scale(.5)`,opacity:0},{transform:`translate(${x}px,${y-10}px) scale(1.25)`,opacity:1,offset:.3},{transform:`translate(${x}px,${y-14}px)`,opacity:1,offset:.5},{transform:`translate(${b.left}px,${b.top}px) scale(.8)`,opacity:.2}],{duration:620,easing:'ease-in-out'}).onfinish=()=>{e.remove();$('sc').animate([{transform:'scale(1.16)'},{transform:'none'}],{duration:220,easing:'ease-out'})}}
-function infHud(){const l=leftIn(G);$('cn').textContent=l===1?'Word left':'Words left';if(calm||$('clk').textContent===String(l))$('clk').textContent=l;else{$('clk').textContent=l;$('clk').animate([{transform:'scale(1.25)'},{transform:'none'}],{duration:260,easing:'ease-out'})}bar();return l}
+function infHud(){const l=leftIn(G);$('cn').textContent=G.n===10?'5+ letters left':l===1?'Word left':'Words left';if(calm||$('clk').textContent===String(l))$('clk').textContent=l;else{$('clk').textContent=l;$('clk').animate([{transform:'scale(1.25)'},{transform:'none'}],{duration:260,easing:'ease-out'})}bar();return l}
 function words(){$('cn').textContent=G.found.length+(G.found.length===1?' word':' words');$('fw').innerHTML=G.found.slice().reverse().map(f=>`<i>${f.w}</i>`).join('');$('fw').scrollLeft=0;if(G.inf)infHud()}
 
 /* ---------- the tower: every word drops in, in the order it was found, then the view pulls back ---------- */
@@ -582,8 +584,8 @@ function day(){const t=today(),done=S.last>=t&&S.daily,st=S.last>=t-1?S.streak:0
 function seg(id,vals,v){const e=$(id);if(!e.children.length)e.innerHTML=vals.map(n=>`<button id="${id}${n}" data-v="${n}">${id==='ctb'?['Look','Sound','You'][n]:id==='cwd'?['Just keys','Chime','Bell'][n]:id==='cvb'||id==='crl'?['Off','On'][n]:id==='ced'?['Solid','Outline'][n]:id==='sz'?`<span class="mg" style="--n:${n}">${'<i></i>'.repeat(n*n)}</span>${n}x${n}`:n?n/60+' min':'No timer'}</button>`).join('');e.style.setProperty('--i',vals.indexOf(v));[...e.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
 if(!calm)$('bg').innerHTML=Array.from({length:9},(_,i)=>{const z=34+R()*34;return`<i style="left:${(i*11+R()*4).toFixed(1)}%;width:${z}px;height:${z}px;font-size:${z*.42}px;--r:${R()*160-80|0}deg;animation-duration:${22+R()*20|0}s;animation-delay:-${R()*40|0}s">${'QUOZLEWORDSTI'[i]}</i>`}).join('');
 function home(){show('home');G=null;const v=lev(S.xp),k=S.size+'x'+S.time;ring('hr',v.l,v.f);$('hl').textContent=S.name?`${S.name}, level ${v.l}`:'Level '+v.l;$('hn').textContent=next(v);$('snd').setAttribute('aria-pressed',!S.mute);day();
-  seg('sz',[4,5,6],S.size);seg('tm',[60,120,180,0],S.time);
-  const sv=!S.time&&S.inf[S.size];$('best').textContent=S.time?(S.best[k]?'Best score: '+S.best[k]:''):S.cleared?`Boards cleared: ${S.cleared}`:'Find every everyday word, take your time';if(ready)$('play').textContent=sv?`Continue, ${sv.left} left`:'Play'}
+  seg('sz',[4,5,6,10],S.size);seg('tm',[60,120,180,0],S.time);
+  const sv=!S.time&&S.inf[S.size];$('best').textContent=S.time?(S.best[k]?'Best score: '+S.best[k]:''):S.size===10?'Find every everyday word with 5 or more letters':S.cleared?`Boards cleared: ${S.cleared}`:'Find every everyday word, take your time';if(ready)$('play').textContent=sv?`Continue, ${sv.left} left`:'Play'}
 for(const[id,k]of[['sz','size'],['tm','time']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[k]=+b.dataset.v;audio();save0();home();0});
 function save0(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* The round being played, kept so closing the game never loses it. */
