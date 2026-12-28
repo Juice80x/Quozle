@@ -999,7 +999,7 @@ function custom(at){const l=lev(S.xp).l,v=look();if(!at)show('custom');
   seg('ced',[0,1],S.edge);tab(ctab);seg('cwd',[0,1,2],S.fx.w);seg('crl',[1,0],S.fx.r);
   $('csw').innerHTML=[3,1,4,5,6,0,2,7].map(k=>`<button data-v="${k}" aria-pressed="${S.sw===k}">${SWITCH[k].n}<small>${SWITCH[k].d}</small></button>`).join('');for(const k of'vpcg'){const e=$('fx'+k);e.value=S.fx[k];e.style.setProperty('--f',S.fx[k]+'%')}seg('cvb',[1,0],S.vib)}
 function setMine(k,c,live){S.mine={...(S.mine||{}),[k]:c};save0();if(live)look();else custom(1)}
-const UN=[[1,'Slate','The original look','slate'],[2,'Ocean','Deep teal theme','ocean'],[3,'Hint','Once a round, shows how your best missing word starts'],[4,'Ember','Burnt orange theme','ember'],[5,'Moss','Forest green theme','moss'],[6,'Plum','Hot pink theme','plum'],[7,'Second hint','Two hints every round'],[8,'Paper','A bright, light theme','paper'],[10,'Midas','All-gold theme','midas'],[12,'Third hint','Three hints every round'],[15,'Volt','Electric lime theme','volt']];
+const UN=[[1,'Slate','The original look','slate'],[2,'Ocean','Deep teal theme','ocean'],[3,'Hint','Once a round, shows how your best missing word starts. That word scores 0'],[4,'Ember','Burnt orange theme','ember'],[5,'Moss','Forest green theme','moss'],[6,'Plum','Hot pink theme','plum'],[7,'Second hint','Two hints every round'],[8,'Paper','A bright, light theme','paper'],[10,'Midas','All-gold theme','midas'],[12,'Third hint','Three hints every round'],[15,'Volt','Electric lime theme','volt']];
 const next=v=>{const u=UN.find(u=>u[0]>v.l);return u?u[0]===v.l+1?`${v.left} points to unlock ${u[1]}`:`${v.left} points to level ${v.l+1}`:`${v.left} points to level ${v.l+1}`};
 const perks=l=>l>=12?3:l>=7?2:l>=3?1:0;
 const pv=u=>{if(u[3]){const t=TH[u[3]];return`<div class="pv t" style="background:${t[0]}"><i style="background:${t[2]}"></i><i style="background:${t[7]}"></i><i style="background:${t[8]}"></i><i style="background:${t[3]}"></i></div>`}return`<div class="pv" style="background:var(--tile)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f0cb55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 18h5M10.500 21h3M8.500 14.500a6 6 0 1 1 7 0c-.7.6-1 1.200-1 2h-5c0-.8-.3-1.400-1-2z"/></svg></div>`};
@@ -1071,7 +1071,7 @@ function roll(n){const N=n*n,cnt={},b=[],vow=Math.round(N*(.36+rnd()*.06));let r
   for(let i=N-1;i;i--){const j=rnd()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b}
 function makeInf(n){const[a,z]={4:[18,30],5:[32,48],6:[50,75]}[n],mid=(a+z)/2;let best,bs;for(let i=0;i<300;i++){const b=roll(n),s=solve(b,n);if(!bs||Math.abs(s.size-mid)<Math.abs(bs.size-mid)){best=b;bs=s}if(bs.size>=a&&bs.size<=z)break}return[best,bs]}
 const leftIn=g=>{const f=new Set(g.found.map(x=>x.w));let n=0;for(const w of g.sol)if(!f.has(w))n++;return n};
-function keep(){bank(G);S.inf={...S.inf,[G.n]:{b:G.b,found:G.found,score:G.score,banked:G.banked,left:leftIn(G)}};save0()}
+function keep(){bank(G);S.inf={...S.inf,[G.n]:{b:G.b,found:G.found,score:G.score,banked:G.banked,ht:G.ht,left:leftIn(G)}};save0()}
 function bank(g){S.xp+=g.score-g.banked;g.banked=g.score}
 function make(n){const want={4:55,5:130,6:220}[n];let best,bs;for(let i=0;i<24;i++){const b=roll(n),s=solve(b,n);if(!best||s.size>bs.size){best=b;bs=s}if(bs.size>=want&&[...bs].some(w=>w.length>5))break}return[best,bs]}
 
@@ -1085,7 +1085,7 @@ function size(){if(!G||$('game').hidden)return;const a=$('area').getBoundingClie
 const cells=b=>{const n=Math.sqrt(b.length);return b.map((c,i)=>`<div class="c${c==='qu'?' qu':''}" style="--d:${i%n+(i/n|0)}">${c==='qu'?'Qu':c.toUpperCase()}</div>`).join('')};
 function start(old,daily){
   audio();const n=old?old.n:daily?4:S.size,inf=old?old.inf:!daily&&!S.time,sv=!old&&inf&&S.inf[n],[b,sol]=old||sv?[(old||sv).b,solve((old||sv).b,n)]:daily?dailyBoard(daily):inf?makeInf(n):make(n),T=daily?120:S.time;
-  G={n,b,sol,N:near(n),score:0,found:[],total:T,left:T,daily:daily||0,last:-99,streak:0,on:false,T,el:0,hints:daily?0:perks(lev(S.xp).l),...(inf?{inf:1,left:1,total:1,banked:0}:{}),...(sv?{found:sv.found.slice(),score:sv.score,banked:sv.banked}:{}),...(old||{})};G.sol=sol;G.N=near(n);G.on=false;path=[];drag=false;
+  G={n,b,sol,N:near(n),score:0,found:[],total:T,left:T,daily:daily||0,last:-99,streak:0,on:false,T,el:0,hints:daily?0:perks(lev(S.xp).l),...(inf?{inf:1,left:1,total:1,banked:0}:{}),...(sv?{found:sv.found.slice(),score:sv.score,banked:sv.banked,ht:sv.ht}:{}),...(old||{})};if(!Array.isArray(G.ht))G.ht=[];G.sol=sol;G.N=near(n);G.on=false;path=[];drag=false;
   BD.innerHTML=cells(b);hintBtn();
   $('game').classList.remove('low','tut','end');$('cb').className='';$('pz').hidden=true;$('sc').textContent=G.score;$('clk').textContent=mmss(G.left);cur('');bar();
   if(G.found.length)words();else{$('fw').textContent='Swipe to connect letters';$('cn').textContent='0 words'}
@@ -1096,7 +1096,7 @@ function start(old,daily){
   setTimeout(()=>{if(G===me)resume()},calm?100:480+n*80)}
 let turn=false;
 function hintBtn(){$('hin').hidden=!G.inf&&(!perks(lev(S.xp).l)||!!G.daily);$('hin').disabled=!G.inf&&!G.hints;$('hin').querySelector('b').textContent=G.hints;$('hin').querySelector('b').hidden=!G.hints||!!G.inf}
-function hint(){if(!G?.on||!(G.hints||G.inf)||drag)return;const got=new Set(G.found.map(f=>f.w)),all=[...G.sol].filter(w=>!got.has(w)),w=G.inf?(G.hw&&!got.has(G.hw)?G.hw:all[R()*all.length|0]):all.sort((a,b)=>b.length-a.length)[0];if(!w)return;if(G.inf){G.hk=G.hw===w?Math.min(w.length,G.hk+1):2;G.hw=w}else G.hints--;hintBtn();clear();cur(G.inf?w.slice(0,G.hk).toUpperCase()+'•'.repeat(w.length-G.hk):'');clearTimeout(ct);ct=setTimeout(()=>{if(!path.length)cur('')},2600);trace(w).slice(0,G.inf?G.hk:w.length>4?3:2).forEach((i,k)=>setTimeout(()=>{const e=BD.children[i];if(!e)return;sfx.tap(k+2);e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),1400)},k*200))}
+function hint(){if(!G?.on||!(G.hints||G.inf)||drag)return;const got=new Set(G.found.map(f=>f.w)),all=[...G.sol].filter(w=>!got.has(w)),w=G.inf?(G.hw&&!got.has(G.hw)?G.hw:all[R()*all.length|0]):all.sort((a,b)=>b.length-a.length)[0];if(!w)return;if(G.inf){G.hk=G.hw===w?Math.min(w.length,G.hk+1):2;G.hw=w}else G.hints--;if(!G.ht.includes(w)){G.ht.push(w);stash()}hintBtn();clear();cur(G.inf?w.slice(0,G.hk).toUpperCase()+'•'.repeat(w.length-G.hk):'No points for this one');clearTimeout(ct);ct=setTimeout(()=>{if(!path.length)cur('')},2600);trace(w).slice(0,G.inf?G.hk:w.length>4?3:2).forEach((i,k)=>setTimeout(()=>{const e=BD.children[i];if(!e)return;sfx.tap(k+2);e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),1400)},k*200))}
 function rotate(){if(!G?.on||drag||turn)return;const n=G.n,o=G.b;clear();cur('');G.b=o.map((_,i)=>o[(n-1-i%n)*n+(i/n|0)]);BD.innerHTML=cells(G.b);G.b.slice(0,G.n).forEach((_,i)=>key({up:true,at:i*.03}));hap();typed='';
   if(calm)return;turn=true;const t={duration:240,easing:'cubic-bezier(.3,.8,.4,1)'};BD.querySelectorAll('.c').forEach(e=>e.animate([{transform:'rotate(90deg)'},{transform:'none'}],t));BD.animate([{transform:'rotate(-90deg)'},{transform:'none'}],t);setTimeout(()=>turn=false,250)}
 function resume(){if(!G)return;$('pz').hidden=true;G.on=true;let t=performance.now(),sec=Math.ceil(G.left);clearInterval(tick);
@@ -1161,11 +1161,12 @@ function submit(){const w=word(),st=state(w)||'no',p=path.slice();clearTimeout(c
   if(st==='ok')score(w,p);else{cur(w.toUpperCase(),st);st==='dup'?sfx.dup():sfx.bad()}
   ct=setTimeout(()=>{if(!path.length)cur('')},st==='ok'?900:650)}
 let cbt;
-function score(w,p){G.streak=G.el-G.last<=6?G.streak+1:1;G.last=G.el;const v=pts(w.length)+Math.min(25,5*(G.streak-1));G.score+=v;G.found.push({w,v});
-  sfx.good(w.length);cur(w.toUpperCase()+' +'+v+(G.inf&&!G.sol.has(w)?' bonus':''),'ok');rollTo($('sc'),G.score,calm?0:700);words();pulse(Math.min(1,w.length/8));stash();if(G.inf){if(!leftIn(G)){const g=G;G.on=false;setTimeout(()=>{if(G===g){sfx.level();pulse(1);finish()}},900)}}
-  const c=$('cb');const say=G.streak>1?G.streak+' in a row':'';
+/* A word you took a hint for still counts as found, but scores nothing and leaves the run alone. */
+function score(w,p){const h=G.ht.includes(w);if(!h){G.streak=G.el-G.last<=6?G.streak+1:1;G.last=G.el}const v=h?0:pts(w.length)+Math.min(25,5*(G.streak-1));G.score+=v;G.found.push({w,v});
+  sfx.good(w.length);cur(w.toUpperCase()+(h?' hinted, 0':' +'+v)+(G.inf&&!G.sol.has(w)?' bonus':''),'ok');rollTo($('sc'),G.score,calm?0:700);words();pulse(Math.min(1,w.length/8));stash();if(G.inf){if(!leftIn(G)){const g=G;G.on=false;setTimeout(()=>{if(G===g){sfx.level();pulse(1);finish()}},900)}}
+  const c=$('cb');const say=!h&&G.streak>1?G.streak+' in a row':'';
   c.textContent=say;c.classList.toggle('s',!!say);clearTimeout(cbt);cbt=setTimeout(()=>c.classList.remove('s'),6000);
-  if(calm)return;const cs=BD.children,a=cs[p[p.length-1]].getBoundingClientRect(),b=$('sc').getBoundingClientRect(),e=document.createElement('div');e.className='pt';e.textContent='+'+v;document.body.append(e);
+  if(calm)return;const cs=BD.children,a=cs[p[p.length-1]].getBoundingClientRect(),b=$('sc').getBoundingClientRect(),e=document.createElement('div');e.className='pt';e.textContent=h?'0':'+'+v;document.body.append(e);
   if(say)c.animate([{transform:'scale(1.7) rotate(-8deg)'},{transform:'none'}],{duration:260,easing:'ease-out'});
   p.forEach((i,k)=>cs[i].animate([{transform:'translateY(3px)'},{transform:'translateY(-7px)'},{transform:'translateY(0)'},{transform:'translateY(-2px)'}],{duration:240,delay:k*20,fill:'backwards',easing:'ease-out'}));
   const x=a.left+a.width/2-18,y=a.top-8;e.animate([{transform:`translate(${x}px,${y+14}px) scale(.5)`,opacity:0},{transform:`translate(${x}px,${y-10}px) scale(1.25)`,opacity:1,offset:.3},{transform:`translate(${x}px,${y-14}px)`,opacity:1,offset:.5},{transform:`translate(${b.left}px,${b.top}px) scale(.8)`,opacity:.2}],{duration:620,easing:'ease-in-out'}).onfinish=()=>{e.remove();$('sc').animate([{transform:'scale(1.16)'},{transform:'none'}],{duration:220,easing:'ease-out'})}}
@@ -1180,7 +1181,7 @@ function tally(g,then){const L=g.found.slice().sort((a,b)=>a.v-b.v||a.w.length-b
   T.innerHTML='';T.style.transform='';A.classList.remove('sc');$('tp').textContent=0;$('tl').textContent='';$('tk').textContent='Skip';$('tk').classList.remove('go');
   let n=0,sum=0,over=false,tm;
   const lift=()=>{const h=n*(z+3);T.style.transform=`translateY(${Math.max(0,h-A.clientHeight*.62)}px)`};
-  const row=quiet=>{const f=L[n],[k,t]=TIER(f.w.length),e=document.createElement('div');e.className='rw';e.style.cssText=`--k:${k};height:${z}px;font-size:${z*.44}px;left:${calm?0:(R()*8-4).toFixed(1)}px`;e.innerHTML=[...f.w].map(c=>`<i style="width:${z}px">${c.toUpperCase()}</i>`).join('')+`<b>+${f.v}</b>`;T.append(e);n++;sum+=f.v;$('tp').textContent=sum;$('tl').textContent=`${n} ${n===1?'word':'words'}`;
+  const row=quiet=>{const f=L[n],[k,t]=TIER(f.w.length),e=document.createElement('div');e.className='rw';e.style.cssText=`--k:${k};height:${z}px;font-size:${z*.44}px;left:${calm?0:(R()*8-4).toFixed(1)}px`;e.innerHTML=[...f.w].map(c=>`<i style="width:${z}px">${c.toUpperCase()}</i>`).join('')+`<b>${f.v?'+'+f.v:'hint'}</b>`;T.append(e);n++;sum+=f.v;$('tp').textContent=sum;$('tl').textContent=`${n} ${n===1?'word':'words'}`;
     if(quiet)return;lift();const big=f.w.length,d=Math.min(170,step*.55);
     e.animate([{transform:`translateY(-260px) rotate(${R()*16-8}deg)`,opacity:0,easing:'cubic-bezier(.5,0,1,.6)'},{opacity:1,offset:.25},{transform:'none',offset:.6},{transform:'scale(1.07,.72)',offset:.72},{transform:'scale(.98,1.08)',offset:.86},{transform:'none'}],{duration:d/.6});
     setTimeout(()=>{if(run!==tallyRun||over)return;thump(Math.max(.5,.95-big*.055)+Math.min(n,20)*.006,1);hap(8+big*2);
@@ -1218,7 +1219,7 @@ function home(){show('home');G=null;const v=lev(S.xp),k=S.size+'x'+S.time;ring('
 for(const[id,k]of[['sz','size'],['tm','time']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[k]=+b.dataset.v;audio();save0();home();0});
 function save0(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* The round being played, kept so closing the game never loses it. */
-const snap=()=>({n:G.n,b:G.b,score:G.score,found:G.found,total:G.total,left:G.left,daily:G.daily,T:G.T,el:G.el,last:G.last,streak:G.streak,hints:G.hints,...(G.inf?{inf:1,banked:G.banked}:{})});
+const snap=()=>({n:G.n,b:G.b,score:G.score,found:G.found,total:G.total,left:G.left,daily:G.daily,T:G.T,el:G.el,last:G.last,streak:G.streak,hints:G.hints,ht:G.ht,...(G.inf?{inf:1,banked:G.banked}:{})});
 function stash(){if(!G||G.tut!==undefined||$('game').hidden&&$('custom').hidden)return;if(G.inf){keep();cookie();return}if(G.left>0&&!G.done){S.cur={...snap(),at:Date.now()};save0()}}
 function restore(){const c=S.cur;if(!c)return;S.cur=null;const ok=Array.isArray(c.b)&&c.b.length===c.n*c.n&&Array.isArray(c.found)&&c.left>0;if(!ok){save0();return}
   if(Date.now()-c.at>864e5||c.daily&&c.daily!==today()){S.xp+=Math.max(0,+c.score||0);S.rounds++;save();if(!$('home').hidden)home();return}
@@ -1282,7 +1283,7 @@ self.__t={frog,core,pack,unpack,absorb,makeInf,leftIn,teach,LESSON,EV:()=>[...AL
 /* Phones hold on to old copies of home-screen pages. On opening or returning to the game,
    compare this build with the one on the server and load the newer one, but never mid-round. */
 {
-  const mine = '8d3718474c';
+  const mine = '9bf896f8a6';
   let busy = false, last = 0;
   const idle = () => ['home', 'intro', 'levels', 'past', 'done'].some(id => !document.getElementById(id).hidden) && document.activeElement?.tagName !== 'INPUT';
   const check = async () => {
