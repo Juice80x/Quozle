@@ -110,21 +110,43 @@ button:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
 .sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.sws button,.any{min-height:46px;border-radius:10px;padding:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt) 26%,transparent)}.sws [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--txt)}
 .any{position:relative;overflow:hidden;background:conic-gradient(#e5484d,#e8bd2e,#4aa870,#18b5b5,#2f8fe0,#9a5cf0,#e0489b,#e5484d);cursor:pointer}.any input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 #bkt{color:var(--dim);font-size:15px;margin-bottom:12px}#bkc{width:100%}.bkr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}.bkr .nm{min-height:48px;font-size:16px}
+#cs section{display:grid;gap:18px;align-content:start}#cs section[hidden]{display:none}#ctb{flex:none}#custom.snd #cpv{touch-action:none;cursor:pointer}#custom.snd #cpv .c{pointer-events:auto}#cpv .c{transition:transform .06s}.tip{color:var(--dim);font-size:15px}
+#csw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#csw button{display:grid;gap:2px;justify-items:start;text-align:left;padding:11px 13px;min-height:64px;background:var(--panel);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;font-size:16px;line-height:1.25}#csw small{font-size:14px;font-weight:500;color:var(--dim)}#csw [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--hot)}
+.sls{display:grid;gap:16px}.sl{display:grid;grid-template-columns:1fr auto;font-size:14px;color:var(--dim)}.sl span{grid-column:1/-1;font-size:15px;font-weight:700}.sl i{font-style:normal}.sl input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.sl input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--hot) var(--f,50%),color-mix(in srgb,var(--txt) 20%,transparent) var(--f,50%))}.sl input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--hot) var(--f,50%),color-mix(in srgb,var(--txt) 20%,transparent) var(--f,50%))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:9px;background:var(--tile);box-shadow:inset 0 0 0 2px var(--hot),0 3px 0 rgba(0,0,0,.35)}.sl input::-moz-range-thumb{border:0;width:30px;height:30px;border-radius:9px;background:var(--tile);box-shadow:inset 0 0 0 2px var(--hot),0 3px 0 rgba(0,0,0,.35)}
+#crl{grid-template-columns:repeat(2,minmax(0,1fr))}#crl::before{width:calc((100% - 12px)/2)}
 #ced,#cvb{grid-template-columns:repeat(2,minmax(0,1fr))}#ced::before,#cvb::before{width:calc((100% - 12px)/2)}
 </style>
 <main class="scr" id="custom" hidden>
  <header><button class="ic bare" id="cb2" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Customise</h2><button class="bare" id="crs">Reset</button></header>
  <div id="cpv" aria-hidden="true"><div class="c on st">P</div><div class="c on">L</div><div class="c">R</div><div class="c">E</div><div class="c">N</div><div class="c">T</div><div class="c on">A</div><div class="c on hd">Y</div><div class="c">S</div><div class="c">O</div></div>
+ <div class="seg" id="ctb" role="group" aria-label="Section"></div>
  <div id="cs">
-  <div><h3><label for="cnm">Your name</label></h3><input class="nm" id="cnm" maxlength="14" placeholder="Name or nickname" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
+ <section data-t="0">
   <div><h3>Themes</h3><div id="cth"></div></div>
   <div><h3>Background</h3><div class="sws" id="cbg"></div></div>
   <div><h3>Tiles</h3><div class="sws" id="ctile"></div></div>
   <div><h3>Highlight and buttons</h3><div class="sws" id="chl"></div></div>
-  <div><h3>Key sound</h3><div class="seg" id="csw" role="group" aria-label="Key sound"></div></div>
-  <div><h3>Vibration</h3><div class="seg" id="cvb" role="group" aria-label="Vibration"></div></div>
-  <div><h3>Backup</h3><p id="bkt">Copy this code to move your level, scores and streak to another phone or browser.</p><button id="bkc">Copy my code</button><div class="bkr"><input class="nm" id="bki" placeholder="Paste a code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="bkg">Restore</button></div></div>
   <div><h3>Tile style</h3><div class="seg" id="ced" role="group" aria-label="Tile style"></div></div>
+ </section>
+ <section data-t="1" hidden>
+  <p class="tip">Tap or slide on the letter keys to try it out.</p>
+  <div><h3>Switches</h3><div id="csw" role="group" aria-label="Switches"></div></div>
+  <div class="sls">
+   <label class="sl"><span>Volume</span><input type="range" id="fxv" data-k="v" min="0" max="100" step="5" aria-label="Volume"><i>Off</i><i>Loud</i></label>
+   <label class="sl"><span>Pitch</span><input type="range" id="fxp" data-k="p" min="0" max="100" step="5" aria-label="Pitch"><i>Deep</i><i>Bright</i></label>
+   <label class="sl"><span>Click</span><input type="range" id="fxc" data-k="c" min="0" max="100" step="5" aria-label="Click"><i>Soft</i><i>Sharp</i></label>
+   <label class="sl"><span>Ring</span><input type="range" id="fxg" data-k="g" min="0" max="100" step="5" aria-label="Ring"><i>Dry</i><i>Pingy</i></label>
+  </div>
+  <div><h3>Word sound</h3><div class="seg" id="cwd" role="group" aria-label="Word sound"></div></div>
+  <div><h3>Sound when you let go</h3><div class="seg" id="crl" role="group" aria-label="Sound when you let go"></div></div>
+  <div><h3>Vibration</h3><div class="seg" id="cvb" role="group" aria-label="Vibration"></div></div>
+ </section>
+ <section data-t="2" hidden>
+  <div><h3><label for="cnm">Your name</label></h3><input class="nm" id="cnm" maxlength="14" placeholder="Name or nickname" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
+  <div><h3>Backup</h3><p id="bkt">Copy this code to move your level, scores and streak to another phone or browser.</p><button id="bkc">Copy my code</button><div class="bkr"><input class="nm" id="bki" placeholder="Paste a code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="bkg">Restore</button></div></div>
+ </section>
  </div>
 </main>
 
@@ -210,7 +232,7 @@ button:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
 #intro{overflow-y:auto}#intro .in{margin:0 auto;width:100%;max-width:460px;gap:10px}#intro .logo{max-width:200px;font-size:18px;margin:0 0 4px}#intro h2{font-size:21px}.nm{min-height:46px}
 #menu{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px 24px;align-items:center;padding:2px 0}#menu .logo{max-width:270px;margin:0 auto 4px;font-size:24px}#best{display:none}
 #levels,#past,#custom{gap:8px}#ul,#pal{grid-template-columns:repeat(2,minmax(0,1fr))}
-#custom{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto minmax(0,1fr);gap:8px 30px}#custom header{grid-column:1/-1}#cpv{align-self:start;margin:12px 9px}#cs{margin:0 -8px 0 0;padding:4px 8px 20px 4px}#cth{margin:0;padding:3px 4px}
+#custom{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto minmax(0,1fr);gap:8px 30px}#custom header{grid-column:1/-1}#cpv{grid-row:2/4;align-self:start;margin:12px 9px}#cs{margin:0 -8px 0 0;padding:4px 8px 20px 4px}#cth{margin:0;padding:3px 4px}
 #game{display:grid;grid-template-columns:minmax(0,1fr) min(54vw,calc(100dvh - 22px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px 26px}#game>*{grid-column:1}#game #area{grid-column:2;grid-row:1/-1}#game #cur{align-self:center}#game #pz{grid-area:auto}
 #game.tut{grid-template-rows:auto minmax(0,1fr) auto}#game.tut #tip{align-self:start}#tip h2{margin-top:0}#game.tut.end #tend{grid-row:3}
 #pz{grid-template-columns:repeat(2,210px);gap:12px 14px}#pz h2,#pz p{grid-column:1/-1;justify-self:center}#pz button{width:100%}#pz #end:nth-last-child(1):nth-child(odd){grid-column:auto}
@@ -911,15 +933,20 @@ const mmss=t=>{t=Math.max(0,Math.ceil(t));return (t/60|0)+':'+String(t%60).padSt
 
 /* ---------- saved progress: this browser, plus the player's private row when signed in ---------- */
 const KEY='wordmunch1';
-let S={xp:0,best:{},size:4,time:120,mute:false,rounds:0,long:'',daily:null,streak:0,last:0,theme:'slate',mine:{},edge:0,sw:0,vib:1,log:[],name:'',tut:0,inf:{},cleared:0,cur:null};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const core=()=>({xp:S.xp,best:S.best,rounds:S.rounds,long:S.long,daily:S.daily,streak:S.streak,last:S.last,theme:S.theme,mine:S.mine||{},edge:S.edge,sw:S.sw,vib:S.vib,cleared:S.cleared,tut:S.tut});
+let S={xp:0,best:{},size:4,time:120,mute:false,rounds:0,long:'',daily:null,streak:0,last:0,theme:'slate',mine:{},edge:0,sw:3,fx:null,vib:1,log:[],name:'',tut:0,inf:{},cleared:0,cur:null};
+let bufs={};
+const FX0={v:70,p:50,c:50,g:30,w:1,r:1};
+/* Sound settings: volume, pitch, click and ring are 0 to 100; w is the word sound, r the key release. Older saves have none. */
+const fxOk=d=>{const o={...FX0};if(d&&typeof d==='object'){for(const k of'vpcg')if(Number.isFinite(d[k]))o[k]=Math.max(0,Math.min(100,Math.round(d[k])));if([0,1,2].includes(d.w))o.w=d.w;if(d.r===0)o.r=0}return o},swOk=d=>Number.isInteger(d.sw)&&d.sw>=0&&d.sw<8&&(d.fx||d.sw)?d.sw:3;
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,o,{sw:swOk(o)})}catch(e){}
+S.fx=fxOk(S.fx);
+const core=()=>({xp:S.xp,best:S.best,rounds:S.rounds,long:S.long,daily:S.daily,streak:S.streak,last:S.last,theme:S.theme,mine:S.mine||{},edge:S.edge,sw:S.sw,fx:S.fx,vib:S.vib,cleared:S.cleared,tut:S.tut});
 /* Merge a saved copy in. Only ever raises progress, and takes nothing it does not recognise. */
 function absorb(d){if(!d||typeof d!=='object')return false;const num=v=>Number.isFinite(+v)&&+v>0?Math.floor(+v):0,fresh=!S.xp&&!S.rounds,ahead=num(d.xp)>S.xp;
   S.xp=Math.max(S.xp,num(d.xp));S.rounds=Math.max(S.rounds,num(d.rounds));S.cleared=Math.max(S.cleared,num(d.cleared));if(typeof d.long==='string'&&/^[a-z]{0,20}$/.test(d.long)&&d.long.length>S.long.length)S.long=d.long;
   for(const k in d.best||{})if(/^(daily|[456]x\d{2,3})$/.test(k))S.best[k]=Math.max(S.best[k]||0,num(d.best[k]));
   if(num(d.last)>S.last){S.last=num(d.last);S.streak=num(d.streak);S.daily=d.daily?{d:num(d.daily.d),score:num(d.daily.score),words:num(d.daily.words)}:null}
-  if(fresh){const hex=v=>/^#[0-9a-f]{6}$/i.test(v);if(/^[a-z]{3,8}$/.test(d.theme))S.theme=d.theme;S.mine={};for(const k of['bg','tile','hl'])if(hex(d.mine?.[k]))S.mine[k]=d.mine[k];S.edge=d.edge===1?1:0;S.sw=[0,1,2].includes(d.sw)?d.sw:0;S.vib=d.vib===0?0:1}
+  if(fresh){const hex=v=>/^#[0-9a-f]{6}$/i.test(v);if(/^[a-z]{3,8}$/.test(d.theme))S.theme=d.theme;S.mine={};for(const k of['bg','tile','hl'])if(hex(d.mine?.[k]))S.mine[k]=d.mine[k];S.edge=d.edge===1?1:0;S.sw=swOk(d);S.fx=fxOk(d.fx);bufs={};S.vib=d.vib===0?0:1}
   if(d.tut)S.tut=1;return ahead}
 const CK='quozle=',pack=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unpack=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 function cookie(){if(self.claude)return;try{const v=pack(core());if(v.length<3500)document.cookie=CK+v+';max-age=31536000;path='+location.pathname.replace(/[^/]*$/,'')+';SameSite=Lax'}catch(e){}}
@@ -964,10 +991,13 @@ function look(){if(!TH[S.theme])S.theme='slate';const v=TH[S.theme].slice(),m=S.
   const lt=ink(v[0])!=='#ffffff';e.classList.toggle('lt',lt);e.classList.toggle('ol',S.edge===1);e.style.colorScheme=lt?'light':'dark';for(const[n,a]of[['ok','#17713c'],['dup','#7d5800'],['no','#b3302b']])lt?e.style.setProperty('--'+n,a):e.style.removeProperty('--'+n);document.querySelector('meta[name=theme-color]').content=v[0];return v}
 const has=k=>UN.some(u=>u[3]===k&&u[0]<=lev(S.xp).l);
 const SW={bg:['#141b25','#000000','#1b1b1f','#0f2a4a','#0d3230','#331a3a','#3a1717','#f2ede3','#dbe7f2'],tile:['#2a3646','#3a3a3d','#111418','#1f4f7a','#1f5a4a','#5a3270','#7a3030','#ffffff','#f3d9a4'],hl:['#4aa870','#2f8fe0','#18b5b5','#f08a24','#e5484d','#e0489b','#9a5cf0','#e8bd2e','#a5d629']};
+let ctab=0;
+function tab(t){ctab=t;seg('ctb',[0,1,2],t);for(const e of $('cs').querySelectorAll('section'))e.hidden=+e.dataset.t!==t;$('custom').classList.toggle('snd',t===1);[...$('cpv').children].forEach((e,i)=>e.className='c'+(t===1?'':[' on st',' on','','','','',' on',' on hd'][i]||''));$('crs').style.visibility=t>1?'hidden':''}
 function custom(at){const l=lev(S.xp).l,v=look();if(!at)show('custom');
   if(!at)$('cnm').value=S.name;$('cth').innerHTML=UN.filter(u=>u[3]).map(u=>{const t=TH[u[3]],on=S.theme===u[3]&&!Object.keys(S.mine||{}).length,lk=u[0]>l;return`<button data-th="${u[3]}" aria-pressed="${on}"${lk?' disabled':''}><span class="pv t" style="background:${t[0]}">${[2,7,8,3].map(i=>`<i style="background:${t[i]}"></i>`).join('')}</span>${lk?'Level '+u[0]:u[1]}</button>`}).join('');
   for(const[k,i]of[['bg',0],['tile',2],['hl',-1]]){const now=(S.mine||{})[k]||(i<0?'':v[i]),e=$('c'+k);e.innerHTML=SW[k].map(c=>`<button data-c="${c}" aria-label="${c}" aria-pressed="${now.toLowerCase()===c}" style="background:${c}"></button>`).join('')+`<label class="any" aria-label="Pick any colour"><input type="color" id="pick${k}" value="${/^#.{6}$/.test(now)?now:'#4aa870'}"></label>`}
-  seg('ced',[0,1],S.edge);seg('csw',[0,1,2],S.sw);seg('cvb',[1,0],S.vib)}
+  seg('ced',[0,1],S.edge);tab(ctab);seg('cwd',[0,1,2],S.fx.w);seg('crl',[1,0],S.fx.r);
+  $('csw').innerHTML=[3,1,4,5,6,0,2,7].map(k=>`<button data-v="${k}" aria-pressed="${S.sw===k}">${SWITCH[k].n}<small>${SWITCH[k].d}</small></button>`).join('');for(const k of'vpcg'){const e=$('fx'+k);e.value=S.fx[k];e.style.setProperty('--f',S.fx[k]+'%')}seg('cvb',[1,0],S.vib)}
 function setMine(k,c,live){S.mine={...(S.mine||{}),[k]:c};save0();if(live)look();else custom(1)}
 const UN=[[1,'Slate','The original look','slate'],[2,'Ocean','Deep teal theme','ocean'],[3,'Hint','Once a round, shows how your best missing word starts'],[4,'Ember','Burnt orange theme','ember'],[5,'Moss','Forest green theme','moss'],[6,'Plum','Hot pink theme','plum'],[7,'Second hint','Two hints every round'],[8,'Paper','A bright, light theme','paper'],[10,'Midas','All-gold theme','midas'],[12,'Third hint','Three hints every round'],[15,'Volt','Electric lime theme','volt']];
 const next=v=>{const u=UN.find(u=>u[0]>v.l);return u?u[0]===v.l+1?`${v.left} points to unlock ${u[1]}`:`${v.left} points to level ${v.l+1}`:`${v.left} points to level ${v.l+1}`};
@@ -983,21 +1013,41 @@ function rollTo(e,to,d=450){const from=+e.textContent||0;cancelAnimationFrame(ro
 
 /* ---------- sound and touch feedback ---------- */
 let ac;
-function audio(){if(S.mute)return;try{ac=ac||new(self.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}}
-function tone(f,t=0,d=.16,v=.16,type='triangle',to){if(S.mute||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)}
+let bus;
+function audio(){if(S.mute)return;try{if(!ac){ac=new(self.AudioContext||webkitAudioContext)();bus=ac.createGain();const w=ac.createWaveShaper();w.curve=Float32Array.from({length:1025},(_,i)=>{const x=(i/512-1)*3,a=Math.abs(x);return Math.sign(x)*(a<.7?a:.7+.28*Math.tanh((a-.7)/.28))});const g=ac.createGain();g.gain.value=1/3;bus.connect(g).connect(w).connect(ac.destination);loud();setTimeout(warm,60)}if(ac.state!=='running')ac.resume()}catch(e){}}
+const loud=()=>{if(bus)bus.gain.value=(S.fx.v/70)**1.5};
+/* Build the sounds ahead of time so the first press is instant. */
+function warm(){if(ac)for(let v=0;v<4;v++){clip(false,v);clip(true,v)}}
+function tone(f,t=0,d=.16,v=.16,type='triangle',to){if(S.mute||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(bus);o.start(n);o.stop(n+d+.02)}
 const PENT=[0,2,4,7,9],note=i=>330*2**((PENT[i%5]+12*(i/5|0))/12);
-/* Each switch is a few damped resonances (case, plate, cap) plus a short burst of contact noise: [Hz, level, decay ms]. */
-const SWITCH=[{m:[[185,.9,34],[372,.7,22],[640,.35,12],[1180,.2,6]],n:.5,t:2.2,lp:.35},{m:[[240,.5,20],[520,.35,12],[2350,.5,5],[3900,.45,4],[6100,.2,2.5]],n:.8,t:1.5,lp:.9,pre:.011},{m:[[150,.9,40],[300,.6,28],[520,.25,14]],n:.18,t:4,lp:.15}];
-function render(k,up,sr){const q=SWITCH[k],N=sr*.16|0,d=new Float32Array(N),hit=(at,g)=>{const s0=at*sr|0;for(const[f,a,t]of q.m){const w=2*Math.PI*f*(up?1.45:1)/sr,tau=t*(up?.6:1)*sr/1000,ph=R()*6.28;for(let i=s0;i<N;i++){const j=i-s0;d[i]+=g*a*Math.sin(w*j+ph)*Math.exp(-j/tau)*Math.min(1,j/(sr*.0004))}}let y=0;const tau=q.t*sr/1000;for(let i=s0;i<N&&i<s0+tau*9;i++){y+=q.lp*(R()*2-1-y);d[i]+=g*q.n*2*y*Math.exp(-(i-s0)/tau)}};
-  if(q.pre&&!up)hit(0,.45);hit(q.pre&&!up?q.pre:0,1);let p=0;for(const v of d)p=Math.max(p,Math.abs(v));for(let i=0;i<N;i++)d[i]*=.85/p*Math.min(1,(N-i)/(sr*.01));return d}
-let bufs={};
+/* A key press is two hits: the click mechanism snapping, then the key landing. Releasing it is the same in miniature.
+   c: click [level, resonances, noise Hz, noise ms]; gap: ms from click to landing; b: landing resonances [Hz, level, ms]; bn: landing noise [level, Hz, ms]; u: click on release; s: spring ring; l: loudness. */
+const SNAP=[[2900,.7,2.6],[4300,.9,2.2],[6900,.6,1.4]];
+const SWITCH=[
+  {n:'Thock',d:'Deep and woody',gap:0,b:[[185,.9,34],[372,.7,22],[640,.35,12],[1180,.2,6]],bn:[.5,1500,2.2],u:.5,s:[1450,.02,40],l:1},
+  {n:'Blue',d:'Classic sharp click',c:[.95,[[2350,.6,3.4],[3900,.9,2.8],[6100,.5,1.8]],5200,1.1],gap:13,b:[[240,.5,18],[560,.4,11],[1350,.3,6]],bn:[.45,2600,1.6],u:.55,s:[2900,.05,38],l:1},
+  {n:'Creamy',d:'Soft and smooth',gap:0,b:[[150,.9,40],[300,.6,28],[520,.25,14]],bn:[.18,700,4],u:.3,s:[900,.015,40],l:.95},
+  {n:'Click bar',d:'Snaps down and up',c:[1.25,[[3100,.8,2.4],[4700,1,2],[7600,.7,1.3]],6400,.8],gap:9,b:[[290,.45,14],[720,.45,8],[1700,.35,4.5]],bn:[.5,3400,1.2],u:1,s:[3600,.045,30],l:1},
+  {n:'Buckling spring',d:'Loud, with a ping',c:[1.05,[[1900,.9,5],[3200,.8,3.6],[5400,.4,2]],4200,1.6],gap:7,b:[[210,.8,24],[480,.7,16],[1120,.5,9]],bn:[.8,2200,2.6],u:.75,s:[2450,.16,75],l:1},
+  {n:'Typewriter',d:'Heavy metal strike',c:[.6,[[1500,.7,5],[2700,.6,4]],3000,2],gap:21,b:[[130,.9,30],[410,.7,20],[1650,.7,11],[3350,.5,7]],bn:[1.1,2900,3.2],u:.5,s:[1870,.1,60],l:1},
+  {n:'Clack',d:'Bright and hard',gap:0,b:[[330,.6,15],[880,.8,10],[1900,.65,6],[3600,.35,3]],bn:[.9,3600,1.6],u:.7,s:[2200,.04,35],l:1},
+  {n:'Quiet',d:'Barely there',gap:0,b:[[170,.9,18],[340,.4,10]],bn:[.25,600,3],u:.3,s:[800,.01,30],l:.3}];
+function render(k,up,sr,fx=S.fx){const q=SWITCH[k],N=sr*.2|0,d=new Float32Array(N),jit=1+(R()-.5)*.06,x=q.c||[.8,SNAP,5600,1];
+  const hit=(ms,g,modes,ng,nf,nt,mul,len,atk)=>{const s0=ms*sr/1000|0;for(const[f,a,t]of modes){const w=2*Math.PI*f*mul*jit/sr,tau=t*len*sr/1000,ph=R()*6.28,e=Math.min(N,s0+tau*9|0);for(let i=s0;i<e;i++){const j=i-s0;d[i]+=g*a*Math.sin(w*j+ph)*Math.exp(-j/tau)*Math.min(1,j/(sr*atk))}}
+    const w=2*Math.PI*Math.min(nf*mul*jit,sr*.42)/sr,p=.8,tau=nt*sr/1000;let y1=0,y2=0;for(let i=s0;i<N&&i<s0+tau*9;i++){const y=2*p*Math.cos(w)*y1-p*p*y2+(R()*2-1)*.55;y2=y1;y1=y;d[i]+=g*ng*y*Math.exp(-(i-s0)/tau)}};
+  const cg=(q.c?q.c[0]*fx.c/50:x[0]*Math.max(0,fx.c-50)/50)*(up?q.u:1),land=cg>.02?(q.gap||8)*(up?.75:1):0;
+  if(cg>.02)hit(0,cg,x[1],.7,x[2],x[3],up?1.12:1,1,.00012);
+  hit(land,up?.6:1,q.b,...q.bn,up?1.4:1,up?.6:1,.0003);
+  if(fx.g)hit(land,q.s[1]*fx.g/30*(up?.6:1),[[q.s[0],1,q.s[2]],[q.s[0]*2.41,.4,q.s[2]*.6]],0,1000,.1,1,.5+fx.g/60,.0006);
+  const dr=q.c?3:1.7;let p=0;for(const v of d)p=Math.max(p,Math.abs(v));for(let i=0;i<N;i++)d[i]=Math.tanh(d[i]/p*dr)/Math.tanh(dr)*.88*q.l*Math.min(1,(N-i)/(sr*.02));return d}
 function clip(up,v){const id=S.sw+(up?'u':'d')+v;if(!bufs[id]){const d=render(S.sw,up,ac.sampleRate),b=ac.createBuffer(1,d.length,ac.sampleRate);b.copyToChannel(d,0);bufs[id]=b}return bufs[id]}
-function key({up=false,rate=1,vol=.6,pan=0,at=0}={}){if(S.mute||!ac||ac.state==='closed')return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=clip(up,R()*4|0);n.playbackRate.value=rate;g.gain.value=vol*(up?.42:1);let o=n.connect(g);if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;o=o.connect(p)}o.connect(ac.destination);n.start(ac.currentTime+at)}
+function key({up=false,rate=1,vol=.6,pan=0,at=0}={}){if(S.mute||!ac||ac.state==='closed')return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=clip(up,R()*4|0);n.playbackRate.value=rate*2**((S.fx.p-50)/60);g.gain.value=vol*(up?.42:1);let o=n.connect(g);if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;o=o.connect(p)}o.connect(bus);n.start(ac.currentTime+at)}
 const spot=i=>G?{pan:(i%G.n/(G.n-1)-.5)*.7,rate:.95+(i*37%13)/110}:{};
 const thump=(r=.7,v=.95)=>{key({rate:r,vol:v});key({rate:r*1.18,vol:v*.5,at:.016})};
-const sfx={press:(i,k)=>{const q=spot(i);key({...q,rate:q.rate+Math.min(k,10)*.012,vol:.7})},lift:p=>p.slice(0,12).forEach((i,k)=>key({...spot(i),up:true,at:.012+k*.02})),
-  tap:()=>key({}),back:()=>key({up:true,vol:.9}),good:n=>{thump(.78-Math.min(n,9)*.02,1);tone(note(5),.03,.22,.05,'sine');tone(note(7),.09,.28,.05,'sine')},bad:()=>key({rate:.5,vol:.8}),dup:()=>{key({rate:.8});key({rate:.8,at:.09})},
-  tick:()=>key({up:true,rate:1.3,vol:.9}),clack:()=>key({rate:.95+R()*.12,vol:.4}),over:()=>thump(.55,1),level:()=>{thump(.7,1);[0,2,4,7].forEach((k,j)=>tone(note(k+3),.05+j*.08,.32,.1,'sine'))}};
+const ding=()=>{if(S.fx.w===2)for(const[m,v,d]of[[1,.13,.9],[2.76,.05,.45],[5.4,.025,.2]])tone(1975*m,.03,d,v,'sine');else if(S.fx.w){tone(note(5),.03,.22,.05,'sine');tone(note(7),.09,.28,.05,'sine')}};
+const sfx={press:(i,k)=>{const q=spot(i);key({...q,rate:q.rate+Math.min(k,10)*.012,vol:.7})},lift:p=>S.fx.r&&p.slice(0,12).forEach((i,k)=>key({...spot(i),up:true,at:.012+k*.02})),
+  tap:()=>key({}),back:()=>key({up:true,vol:.9}),good:n=>{thump(.78-Math.min(n,9)*.02,1);ding(n)},bad:()=>key({rate:.5,vol:.8}),dup:()=>{key({rate:.8});key({rate:.8,at:.09})},
+  tick:()=>key({up:true,rate:1.3,vol:.9}),clack:()=>key({rate:.95+R()*.12,vol:.4}),over:()=>thump(.55,1),level:()=>{thump(.7,1);if(S.fx.w)[0,2,4,7].forEach((k,j)=>tone(note(k+3),.05+j*.08,.32,.1,'sine'))}};
 function hap(p=10){if(S.vib)try{VIB.haptic(p)}catch(e){}}
 
 /* ---------- dictionary and boards ---------- */
@@ -1061,7 +1111,7 @@ function paint(grew){const s=new Set(path);[...BD.children].forEach((e,i)=>{cons
 function clear(){path=[];[...BD.children].forEach(e=>e.classList.remove('on','st','hd'));guide()}
 function flash(p,k){const cs=BD.children,c='f-'+k;p.forEach(i=>{const e=cs[i];e.classList.remove(...FL);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),k==='ok'?360:400)})}
 /* The secret: one swipe through every tile on the board. */
-function croak(at,syl,vol){if(S.mute||!ac||ac.state==='closed')return;const sr=ac.sampleRate,D=syl[syl.length-1][1]+.03,N=sr*D|0,b=ac.createBuffer(1,N,sr),d=b.getChannelData(0);let ph=0,y=0;
+function croak(at,syl,vol){if(S.mute||!S.fx.v||!ac||ac.state==='closed')return;const sr=ac.sampleRate,D=syl[syl.length-1][1]+.03,N=sr*D|0,b=ac.createBuffer(1,N,sr),d=b.getChannelData(0);let ph=0,y=0;
   for(const[a,z,f0,f1]of syl)for(let i=a*sr|0;i<z*sr&&i<N;i++){const q=i/sr,o=(q-a)/(z-a);ph+=(f0+(f1-f0)*o)/sr;const saw=2*(ph%1)-1,pulse=.25+.75*Math.max(0,Math.sin(2*Math.PI*38*(q-a)))**.6;y+=.3*(saw+(R()*2-1)*.35-y);d[i]=y*pulse*Math.sin(Math.PI*Math.min(1,Math.max(0,o)))**.4}
   const n=ac.createBufferSource(),p=ac.createBiquadFilter(),h=ac.createBiquadFilter(),g=ac.createGain(),w=ac.createWaveShaper();n.buffer=b;p.type='peaking';p.frequency.value=820;p.Q.value=1.2;p.gain.value=12;h.type='peaking';h.frequency.value=2100;h.Q.value=1.5;h.gain.value=7;g.gain.value=vol/4;w.curve=Float32Array.from({length:513},(_,i)=>Math.max(-.98,Math.min(.98,(i/256-1)*4)));n.connect(p).connect(h).connect(g).connect(w).connect(ac.destination);n.start(ac.currentTime+at)}
 function frogReady(){for(const i of $('frog')?.querySelectorAll('img')||[])i.decode?.().catch(()=>{})}
@@ -1086,8 +1136,8 @@ const up=e=>{if(!drag||e.pointerId+1!==drag)return;drag=false;if(!G.on)return;if
 BW.addEventListener('pointerup',up);BW.addEventListener('pointercancel',up);BW.addEventListener('lostpointercapture',up);addEventListener('pointerup',up);
 document.addEventListener('touchmove',e=>{if(!$('game').hidden&&!e.target.closest?.(VIB.engine.startsWith('ios')?'#fw,#bw':'#fw'))e.preventDefault()},{passive:false});
 let prs=null;
-document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('button');if(!b||b.disabled)return;audio();prs=b;b.classList.add('dn');b.classList.contains('go')?thump(.8,.9):key({rate:1.02});hap()},true);
-const letgo=e=>{const b=prs;if(!b)return;prs=null;b.classList.remove('dn');if(calm||!b.isConnected)return;if(e.type==='pointerup')key({up:true});b.animate([{transform:'translateY(3px) scale(.97)'},{transform:'translateY(-3px) scale(1.025)'},{transform:'translateY(1px) scale(.995)'},{transform:'none'}],{duration:270,easing:'ease-out'})};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('button');if(!b||b.disabled)return;audio();prs=b;b.classList.add('dn');b.closest('#csw')||(b.classList.contains('go')?thump(.8,.9):key({rate:1.02}));hap()},true);
+const letgo=e=>{const b=prs;if(!b)return;prs=null;b.classList.remove('dn');if(calm||!b.isConnected)return;if(e.type==='pointerup'&&S.fx.r&&!b.closest('#csw'))key({up:true});b.animate([{transform:'translateY(3px) scale(.97)'},{transform:'translateY(-3px) scale(1.025)'},{transform:'translateY(1px) scale(.995)'},{transform:'none'}],{duration:270,easing:'ease-out'})};
 document.addEventListener('pointerup',letgo,true);document.addEventListener('pointercancel',letgo,true);
 for(const t of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 for(const t of['touchstart','touchmove'])document.addEventListener(t,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
@@ -1160,7 +1210,7 @@ function finish(){if(!G)return;if(path.length&&state(word())==='ok')submit();cle
 /* ---------- home ---------- */
 let ready=false;
 function day(){const t=today(),done=S.last>=t&&S.daily,st=S.last>=t-1?S.streak:0,run=st?`, ${st} day streak`:'';$('day').disabled=!ready||!!done;$('ds1').textContent=done?`Done${run}`:(st?`${st} day streak, keep it going`:'Same for everyone, 2 min');$('ds2').textContent=done?S.daily.score:'Play';const d=new Date;$('dd').firstChild.textContent=d.toLocaleString('en-AU',{month:'short'}).slice(0,3);$('dd').lastChild.textContent=d.getDate()}
-function seg(id,vals,v){const e=$(id);if(!e.children.length)e.innerHTML=vals.map(n=>`<button id="${id}${n}" data-v="${n}">${id==='csw'?['Thock','Clicky','Creamy'][n]:id==='cvb'?['Off','On'][n]:id==='ced'?['Solid','Outline'][n]:id==='sz'?`<span class="mg" style="--n:${n}">${'<i></i>'.repeat(n*n)}</span>${n}x${n}`:n?n/60+' min':'No timer'}</button>`).join('');e.style.setProperty('--i',vals.indexOf(v));[...e.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
+function seg(id,vals,v){const e=$(id);if(!e.children.length)e.innerHTML=vals.map(n=>`<button id="${id}${n}" data-v="${n}">${id==='ctb'?['Look','Sound','You'][n]:id==='cwd'?['Just keys','Chime','Bell'][n]:id==='cvb'||id==='crl'?['Off','On'][n]:id==='ced'?['Solid','Outline'][n]:id==='sz'?`<span class="mg" style="--n:${n}">${'<i></i>'.repeat(n*n)}</span>${n}x${n}`:n?n/60+' min':'No timer'}</button>`).join('');e.style.setProperty('--i',vals.indexOf(v));[...e.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
 if(!calm)$('bg').innerHTML=Array.from({length:9},(_,i)=>{const z=34+R()*34;return`<i style="left:${(i*11+R()*4).toFixed(1)}%;width:${z}px;height:${z}px;font-size:${z*.42}px;--r:${R()*160-80|0}deg;animation-duration:${22+R()*20|0}s;animation-delay:-${R()*40|0}s">${'QUOZLEWORDSTI'[i]}</i>`}).join('');
 function home(){show('home');G=null;const v=lev(S.xp),k=S.size+'x'+S.time;ring('hr',v.l,v.f);$('hl').textContent=S.name?`${S.name}, level ${v.l}`:'Level '+v.l;$('hn').textContent=next(v);$('snd').setAttribute('aria-pressed',!S.mute);day();
   seg('sz',[4,5,6],S.size);seg('tm',[60,120,180,0],S.time);
@@ -1182,13 +1232,24 @@ $('bkg').onclick=()=>{let d;try{const t=$('bki').value.replace(/\s+/g,'');if(!t.
   const up=absorb(d);if(!S.name)S.name=tidy(d.name);if(!has(S.theme))S.theme='slate';save();$('bki').value='';custom(1);$('cnm').value=S.name;$('bkt').textContent=up?`Restored. You're level ${lev(S.xp).l}.`:"You already have more progress than that code, so your level stays the same.";sfx.level()};
 $('cnm').oninput=()=>{S.name=tidy($('cnm').value);save0()};$('cnm').onkeydown=e=>{if(e.key==='Enter')$('cnm').blur()};$('cnm').onblur=()=>{$('cnm').value=S.name;scrollTo(0,0);save()};
 const back=()=>{if(G){show('game');size()}else home()};
-$('cub').onclick=$('puc').onclick=()=>{custom();$('cs').scrollTop=0};$('cb2').onclick=back;
+$('cub').onclick=$('puc').onclick=()=>{ctab=0;custom();$('cs').scrollTop=0};$('cb2').onclick=back;
 $('cth').onclick=e=>{const b=e.target.closest('[data-th]');if(b&&!b.disabled){use(b.dataset.th);custom(1)}};
 for(const k of['bg','tile','hl']){$('c'+k).onclick=e=>{const b=e.target.closest('[data-c]');if(b)setMine(k,b.dataset.c)};$('c'+k).addEventListener('input',e=>setMine(k,e.target.value,true));$('c'+k).addEventListener('change',e=>setMine(k,e.target.value))}
 $('ced').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.edge=+b.dataset.v;save0();custom(1)});
-$('csw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sw=+b.dataset.v;save0();custom(1);[.05,.18,.31].forEach((t,i)=>{key({at:t,rate:.96+i*.04});key({up:true,at:t+.07})})});
+$('ctb').onclick=e=>{const b=e.target.closest('button');if(b){tab(+b.dataset.v);$('cs').scrollTop=0}};
+/* Changing a sound also turns sound back on, or you could not hear what you picked. */
+const heard=()=>{S.mute=false;audio();loud()};
+const burst=()=>[.03,.15,.24,.38,.47].forEach((t,i)=>{const o={rate:.96+R()*.09,pan:(i-2)*.15,at:t,vol:.7};key(o);if(S.fx.r)key({...o,up:true,at:t+.075})});
+$('csw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sw=+b.dataset.v;bufs={};save0();custom(1);heard();burst()});
+let fxT=0;$('cs').addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;S.fx[k]=+e.target.value;e.target.style.setProperty('--f',S.fx[k]+'%');heard();const n=performance.now();if(n-fxT<90)return;fxT=n;bufs={};key({vol:.7});if(S.fx.r)key({up:true,at:.08,vol:.7});hap(6)});
+$('cs').addEventListener('change',e=>{if(e.target.dataset?.k){bufs={};save0();warm()}});
+$('cwd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fx.w=+b.dataset.v;save0();custom(1);heard();sfx.good(4)});
+$('crl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fx.r=+b.dataset.v;save0();custom(1);heard();burst()});
+/* The preview is a little keyboard on the Sound tab. */
+{const P=$('cpv'),all=[...P.children];let at=null,was='';const put=()=>{if(!at)return;at.className=was;if(S.fx.r)key({up:true,vol:.7});at=null},hit=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('#cpv .c');if(!c||c===at)return;put();at=c;was=c.className;c.className='c on hd';const i=all.indexOf(c);key({vol:.7,pan:(i%5-2)*.17,rate:.95+(i*37%13)/110});hap()};let dn=false;
+P.addEventListener('pointerdown',e=>{if(ctab!==1)return;dn=true;heard();hit(e)});document.addEventListener('pointermove',e=>{if(dn)hit(e)});for(const t of['pointerup','pointercancel'])document.addEventListener(t,()=>{if(dn){dn=false;put()}})}
 $('cvb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vib=+b.dataset.v;save0();custom(1);hap()});
-$('crs').onclick=()=>{S.edge=0;use('slate');custom(1)};
+$('crs').onclick=()=>{if(ctab===1){S.sw=3;S.fx={...FX0};S.vib=1;bufs={};save0();custom(1);heard();burst();return}S.edge=0;use('slate');custom(1)};
 $('pb').onclick=()=>levels();$('pab').onclick=()=>{show('past');const L=[...(S.log||[])].reverse();$('pal').innerHTML=L.length?'':'<p>Finish a round and your words will be listed here.</p>';for(const x of L){const e=document.createElement('div'),h=document.createElement('strong'),a=document.createElement('span'),b=document.createElement('span'),p=document.createElement('p');a.textContent=new Date(x.t).toLocaleDateString('en-AU',{day:'numeric',month:'short'})+(x.d?', daily':`, ${x.n}x${x.n}`);b.textContent=x.s;p.textContent=x.w.join(', ');h.append(a,b);e.append(h,p);$('pal').append(e)}$('pal').scrollTop=0};
 $('lvb').onclick=()=>levels();$('lb').onclick=home;$('hin').onclick=hint;
 $('ul').onclick=e=>{const b=e.target.closest('[data-th]');if(b){use(b.dataset.th);levels(1)}};$('lu').onclick=e=>{const b=e.target.closest('[data-th]');if(b){use(b.dataset.th);b.outerHTML='<em class="us">In use</em>'}};
@@ -1221,7 +1282,7 @@ self.__t={frog,core,pack,unpack,absorb,makeInf,leftIn,teach,LESSON,EV:()=>[...AL
 /* Phones hold on to old copies of home-screen pages. On opening or returning to the game,
    compare this build with the one on the server and load the newer one, but never mid-round. */
 {
-  const mine = 'c90c0d6106';
+  const mine = '8d3718474c';
   let busy = false, last = 0;
   const idle = () => ['home', 'intro', 'levels', 'past', 'done'].some(id => !document.getElementById(id).hidden) && document.activeElement?.tagName !== 'INPUT';
   const check = async () => {
