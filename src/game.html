@@ -521,18 +521,30 @@ function tally(g,then){const L=g.found.slice(),run=++tallyRun;if(!L.length)retur
       const up=(i+1)*P*zoom-cam;if(!wide&&up<-6){see(o,false);if(o.on){const k=landed-1-i;down+=z*q*.15*Math.exp(-k/2)}continue}
       if(o.on){const k=landed-1-i,c=Math.max(-.12,Math.min(.3,q*.15*Math.exp(-k/2)));o.py=down;put(o,o.px,down,o.pa,1+c*.45,1-c);down+=z*c;see(o,true)}
       else{const p=Math.min(1,(clk-o.at)/drop);o.py=-VH*.55*(1-p*p)+down*p;put(o,o.px,o.py,o.pa*p+o.tilt*(1-p));o.e.style.opacity=Math.min(1,p*3.5).toFixed(2);see(o,true)}}};
-  /* Leaving: the tower leans past its balance point, snaps apart from the top and tumbles down. */
-  const topple=()=>{const wide=A.classList.contains('sc');if(wide){A.classList.remove('sc');cam=0;zoom=fit}for(let i=landed;i<n;i++)see(rows[i],false);n=landed;pose();
-    const dir=Math.abs(a)>.05?Math.sign(a):R()<.5?-1:1,base=cam/zoom,vis=rows.slice(0,n).map((o,i)=>({o,i,h:i*P-o.py})).filter(m=>m.o.vis),top=Math.max(P,...vis.map(m=>m.h-base));
-    for(const m of vis){m.r=Math.max(0,m.h-base);m.snap=.2+(1-m.r/top)*.2+R()*.07;m.x=m.o.px;m.y=-m.h;m.a=m.o.pa;m.hw=L[m.i].w.length*P/2-3;m.free=false;m.hit=0}
-    fall={dir,base,top,vis,foot:cam<2?L[0].w.length*P/2:0,t:0,th:.012,w:.25,hits:0};$('tl').textContent=$('tl').textContent.replace('. Tap the tower to zoom','');A.onclick=null;key({rate:.55,vol:.6});hap(12)};
-  const tumble=dt=>{const F=fall,G0=2500/zoom;F.t+=dt;F.w+=(9*Math.sin(F.th)+3.6)*dt;F.th+=F.w*dt;
-    for(const m of F.vis){if(!m.free){const bend=.6+.4*m.r/F.top,t=F.th*bend,nx=m.o.px+F.dir*(m.r*Math.sin(t)+F.foot*(1-Math.cos(t))),ny=-m.h+m.r*(1-Math.cos(t))-F.foot*Math.sin(t);m.vx=(nx-m.x)/dt;m.vy=(ny-m.y)/dt;m.x=nx;m.y=ny;m.a=m.o.pa+F.dir*t;
-        if(t>m.snap){m.free=true;m.vx*=.8+R()*.45;m.vy+=(R()*-160)/zoom;m.wa=F.dir*(F.w*(.7+R()*.9)+R()*1.5)}}
-      else{m.vy+=G0*dt;m.x+=m.vx*dt;m.y+=m.vy*dt;m.a+=m.wa*dt;
-        const low=-Math.abs(Math.sin(m.a))*m.hw;if(m.y>low&&F.foot){m.y+=(low-m.y)*.6;if(m.vy>0){m.vy*=-.32;m.vx*=.75;m.wa*=-.45;if(!m.hit++&&F.hits<14){F.hits++;F.hits===1?(thump(.5,1),hap([30,30,18])):key({rate:.65+R()*.5,vol:.55,pan:F.dir*.3})}}}}
-      put(m.o,m.x,m.y+m.i*P,m.a)}
-    A.style.opacity=Math.max(0,Math.min(1,(1.12-F.t)/.24)).toFixed(3);if(F.t>1.14)leave()};
+  /* Leaving: the tower shudders, gives way and drops straight down. Each letter is its own block, landing on whatever has already piled up beneath it. */
+  const topple=()=>{if(A.classList.contains('sc')){A.classList.remove('sc');cam=0;zoom=fit}for(let i=landed;i<n;i++)see(rows[i],false);n=landed;pose();T.style.transform=`translate3d(0,${cam.toFixed(2)}px,0) scale(${zoom.toFixed(4)})`;
+    const floor=-cam/zoom,vis=rows.map((o,i)=>({o,i})).filter(m=>m.o.vis),loose=vis.reduce((k,m)=>k+L[m.i].w.length,0)<=280,B=[];let top=P;
+    for(const{o,i}of vis){const c=Math.cos(o.pa),d=Math.sin(o.pa),y0=o.py-i*P;top=Math.max(top,floor-y0);
+      const add=(e,lx,hw)=>B.push({e,i,lx,hw,x:o.px+lx*c+z/2*d,y:y0+lx*d-z/2*c,a:o.pa,vx:0,vy:0,wa:0,hit:0,rest:false});
+      if(loose){o.e.style.transform='translate3d(-50%,0,0)';o.e.style.willChange='auto';[...o.e.querySelectorAll('i')].forEach((e,k,l)=>{e.style.willChange='transform';add(e,(k-(l.length-1)/2)*P,z/2)})}else{o.e.style.transformOrigin='50% 50%';add(o.e,0,z/2)}
+      const l=o.e.querySelector('b');l.style.transition='opacity .16s';l.style.opacity=0}
+    for(const m of B)m.go=.2+(floor-m.y)/top*.09+R()*.04;
+    fall={B,floor,loose,t:0,H:new Map,wall:A.clientWidth/2/zoom-z*.6,snd:-1,k:0,end:0};$('tl').textContent=$('tl').textContent.replace('. Tap the tower to zoom','');A.onclick=null;key({rate:.55,vol:.6});hap([12,40,12])};
+  const lay=(m,x,y,a)=>{m.e.style.transform=fall.loose?`translate3d(${(x-m.lx).toFixed(2)}px,${(y+m.i*P+z/2).toFixed(2)}px,0) rotate(${a.toFixed(3)}rad)`:`translate3d(calc(-50% + ${x.toFixed(2)}px),${(y+m.i*P+z/2).toFixed(2)}px,0) rotate(${a.toFixed(3)}rad)`};
+  const tumble=dt=>{const F=fall,V=1/zoom,G0=2700*V,at=c=>F.H.get(c)||0,h=dt/2;F.t+=dt;let busy=0;
+    for(const m of F.B){if(F.t<m.go){busy++;const k=Math.min(1,F.t/.2),u=(F.floor-m.y)*zoom/VH;lay(m,m.x+Math.sin(F.t*52)*k*k*(1.5+5*u)*V,m.y,m.a+Math.sin(F.t*61+m.i)*k*.03);continue}
+      if(!m.free){m.free=true;m.vx=(R()-.5)*150*V+m.lx*1.1;m.wa=(R()-.5)*7}
+      if(m.rest){m.y+=(m.ty-m.y)*(1-Math.exp(-dt*22));m.a+=(m.ta-m.a)*(1-Math.exp(-dt*18));m.x+=m.vx*dt;m.vx*=Math.exp(-dt*14);lay(m,m.x,m.y,m.a);continue}
+      busy++;for(let s=0;s<2;s++){m.vy+=G0*h;m.x+=m.vx*h;m.y+=m.vy*h;m.a+=m.wa*h;
+        if(Math.abs(m.x)>F.wall){m.x=Math.sign(m.x)*F.wall;m.vx*=-.5}
+        const c=Math.round(m.x/P),gnd=F.floor-at(c)-m.hw*(Math.abs(Math.cos(m.a))+Math.abs(Math.sin(m.a)))*.94;
+        if(m.y>gnd&&m.vy>0){m.y=Math.max(gnd,m.y-z*.7);const hard=m.vy*zoom;m.hit++;
+          if(F.t-F.snd>.035&&F.k<24&&hard>180){F.snd=F.t;F.k++?key({rate:.62+R()*.6,vol:Math.min(.7,.25+hard/3000),pan:Math.max(-.6,Math.min(.6,m.x*zoom/200))}):(thump(.5,1),hap([30,25,20,25,14]))}
+          const l=at(c)-at(c-1),q=at(c)-at(c+1),slope=Math.max(l,q)>P*1.3&&Math.abs(c)*P<F.wall-P,dir=l>q?-1:l<q?1:Math.sign(m.vx)||1;
+          if(m.hit>(slope?6:1)||!slope&&hard<260){m.rest=true;m.ty=F.floor-at(c)-z/2;m.ta=Math.round(m.a/(Math.PI/2))*Math.PI/2+(R()-.5)*.3;F.H.set(c,at(c)+P*.86);break}
+          m.vy*=-(.2+R()*.18);m.vx=slope?dir*(120+R()*170)*V:m.vx*.6+(R()-.5)*230*V;m.wa=m.vx/(z*.6)*.8+(R()-.5)*3}}
+      lay(m,m.x,m.y,m.a)}
+    if(!F.end&&(!busy||F.t>1.75))F.end=F.t+.14;if(F.end){const k=(F.t-F.end)/.22;A.style.opacity=Math.max(0,Math.min(1,1-k)).toFixed(3);if(k>=1)leave()}};
   const frame=t=>{if(run!==tallyRun)return;const dt=Math.min(.034,last?(t-last)/1000:.016);last=t;clk+=dt;
     if(fall){tumble(dt);if(run===tallyRun)requestAnimationFrame(frame);return}
     while(n<N&&clk>=next){rows[n].at=next;n++;next+=step}
